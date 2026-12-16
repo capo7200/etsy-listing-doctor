@@ -217,15 +217,14 @@
       <li><strong>Your settings</strong> — interface language (Korean/English), display currency
         (KRW/USD), your reference exchange rate (KRW per USD), and your calculator inputs (sale
         price, shipping, cost, bank-account country, Offsite Ads option, and whether currency
-        conversion and the listing fee are included);</li>
-      <li><strong>Your free-audit count</strong> — the date and how many audits you have used that
-        day, so the free limit of 3 audits per day can be applied.</li>
+        conversion and the listing fee are included).</li>
     </ul>
     <p>
       This storage is local to your browser profile and is not synchronised across devices
       (<code>chrome.storage.local</code>, not <code>storage.sync</code>). We cannot access it. It
-      stays in your browser until you change or clear it, or uninstall the extension. Because the
-      free-audit count is kept locally, clearing the extension's data resets it.
+      stays in your browser until you change or clear it, or uninstall the extension.
+      Audits themselves use no quota in this version: the free edition has no daily or total
+      limit on audits.
     </p>
 
     <h3>3.3 Network requests — none</h3>
@@ -259,7 +258,7 @@
         <dt><code>scripting</code></dt>
         <dd>Inject the bundled, read-only collector script into that tab.</dd>
         <dt><code>storage</code></dt>
-        <dd>Keep your settings and your free-audit count in your own browser.</dd>
+        <dd>Keep your settings in your own browser.</dd>
       </dl>
     </div>
 
@@ -284,8 +283,6 @@
       <li><strong>Page content read for an audit:</strong> not retained anywhere.</li>
       <li><strong>Settings:</strong> kept in your browser's local storage until you change them,
         clear the extension's data, or uninstall the extension.</li>
-      <li><strong>Free-audit count:</strong> a date and a number, overwritten the next day, and
-        removed with the extension's data.</li>
     </ul>
     <p>
       We keep no copy of this data on any server, so there is nothing for us to delete on your
@@ -432,15 +429,13 @@
     <ul>
       <li><strong>설정</strong> — 인터페이스 언어(한국어/영어), 표시 통화(원/달러), 참고
         환율(원/$), 계산기 입력값(판매가, 배송비, 원가, 결제 계좌 국가, Offsite Ads 선택,
-        환전·리스팅 수수료 포함 여부)</li>
-      <li><strong>무료 진단 사용 횟수</strong> — 날짜와 그날 사용한 횟수. 하루 3회 무료 한도를
-        적용하기 위해서만 씁니다.</li>
+        환전·리스팅 수수료 포함 여부).</li>
     </ul>
     <p>
       이 저장소는 사용자 브라우저 프로필 안에만 있으며 기기 간에 동기화되지 않습니다
       (<code>chrome.storage.local</code>, <code>storage.sync</code> 아님). 저희는 접근할 수
       없습니다. 사용자가 변경·삭제하거나 확장프로그램을 제거할 때까지 브라우저에 남습니다.
-      무료 진단 횟수를 로컬에 저장하므로, 확장프로그램 데이터를 지우면 횟수도 초기화됩니다.
+      이 버전은 진단 횟수 제한이 없으므로 따로 남기는 사용 횟수도 없습니다.
     </p>
 
     <h3>3.3 네트워크 요청 — 없음</h3>
@@ -472,7 +467,7 @@
         <dt><code>scripting</code></dt>
         <dd>패키지에 포함된 읽기 전용 수집 스크립트를 그 탭에 넣습니다.</dd>
         <dt><code>storage</code></dt>
-        <dd>설정과 무료 진단 사용 횟수를 사용자 브라우저에 저장합니다.</dd>
+        <dd>설정을 사용자 브라우저에 저장합니다.</dd>
       </dl>
     </div>
 
@@ -496,8 +491,6 @@
       <li><strong>진단을 위해 읽은 페이지 내용:</strong> 어디에도 보관하지 않습니다.</li>
       <li><strong>설정:</strong> 사용자가 변경하거나 확장프로그램 데이터를 지우거나
         확장프로그램을 제거할 때까지 브라우저 로컬 저장소에 남습니다.</li>
-      <li><strong>무료 진단 사용 횟수:</strong> 날짜와 숫자뿐이며 다음 날 덮어써지고,
-        확장프로그램 데이터를 지우면 함께 삭제됩니다.</li>
     </ul>
     <p>
       저희는 이 데이터를 어떤 서버에도 보관하지 않으므로, 저희 쪽에서 대신 삭제할 데이터가
