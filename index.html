@@ -1,32 +1,613 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Listing Doctor for Etsy — Privacy Policy</title>
-<meta name="description" content="Privacy policy for the Listing Doctor for Etsy Chrome extension.">
+<title>Listing Doctor for Etsy™ — listing audit and fee calculator for Etsy sellers</title>
+<meta name="description" content="Listing Doctor for Etsy™ is a Chrome extension that scores the Etsy listing you are looking at and calculates what you keep after Etsy fees. Free edition; Pro $9.99/month or $39 once. Digital product, instant access.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://capo7200.github.io/etsy-listing-doctor/privacy-policy.html">
-<meta http-equiv="refresh" content="0; url=privacy-policy.html">
+<link rel="canonical" href="https://capo7200.github.io/etsy-listing-doctor/index.html">
+<link rel="icon" href="icon48.png" type="image/png">
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-    background:#f6f8fa;color:#15181c;padding:24px;
-    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
-  .card{max-width:520px;border:1px solid #e3e7ec;border-radius:12px;background:#fff;padding:26px 28px}
-  h1{font-size:1.2rem;margin:0 0 8px;letter-spacing:-.01em}
-  p{margin:0 0 12px;color:#5b6570;font-size:.95rem}
-  a{color:#0b5b55}
-  .ko{font-size:.9rem;color:#5b6570}
+  :root{
+    --ink:#15181c; --muted:#5b6570; --line:#e3e7ec; --bg:#ffffff;
+    --panel:#f6f8fa; --accent:#0f766e; --accent-ink:#0b5b55; --accent-bg:#eaf6f4;
+    --warn:#8a5a00; --warn-bg:#fff7e6; --warn-line:#f0d9a8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#e8ecf1; --muted:#a3adb9; --line:#2a3038; --bg:#12161b;
+      --panel:#181d24; --accent:#4fd1c5; --accent-ink:#7ee0d6; --accent-bg:#132724;
+      --warn:#f0c674; --warn-bg:#241f14; --warn-line:#4a3d1d;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",
+      "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    word-break:keep-all;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent-ink)}
+  /* language switch: the whole page carries both languages, CSS picks one */
+  html[data-lang="en"] .ko, html[data-lang="ko"] .en{display:none !important}
+
+  /* ---------- header ---------- */
+  header.site{border-bottom:1px solid var(--line);background:var(--panel)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand img{width:28px;height:28px;border-radius:7px;display:block}
+  .brand b{font-size:.98rem;letter-spacing:-.01em}
+  nav.links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
+  nav.links a{color:var(--muted);text-decoration:none;padding:3px 0;border-bottom:2px solid transparent}
+  nav.links a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+  nav.links a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+  .switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+  .switch button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;padding:6px 13px;cursor:pointer}
+  .switch button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+
+  /* ---------- hero ---------- */
+  .hero{padding:42px 0 8px}
+  .hero h1{font-size:2rem;line-height:1.25;margin:0 0 12px;letter-spacing:-.02em;max-width:26em}
+  .hero p.lead{font-size:1.04rem;color:var(--muted);margin:0 0 20px;max-width:42em}
+  ul.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding:0;list-style:none;font-size:.8rem}
+  ul.tags li{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 11px;color:var(--muted)}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-block;padding:11px 19px;border-radius:10px;font-weight:600;text-decoration:none;font-size:.94rem;
+    border:1px solid var(--accent);background:var(--accent);color:#fff}
+  .btn:hover{opacity:.92}
+  .btn.ghost{background:transparent;color:var(--accent-ink);border-color:var(--line)}
+  p.fineprint{font-size:.84rem;color:var(--muted);margin:14px 0 0}
+
+  /* ---------- sections ---------- */
+  h2.sec{font-size:1.2rem;margin:44px 0 14px;letter-spacing:-.01em}
+  h2.sec .num{color:var(--accent);margin-right:.45em;font-variant-numeric:tabular-nums}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:15px 17px;background:var(--panel)}
+  .card h3{margin:0 0 5px;font-size:.97rem;letter-spacing:-.01em}
+  .card p{margin:0;font-size:.9rem;color:var(--muted)}
+  ol.steps{margin:6px 0 0;padding-left:1.3em}
+  ol.steps li{margin:6px 0}
+  .callout{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);
+    border-radius:8px;padding:12px 16px;margin:16px 0;font-size:.93rem}
+  .callout p{margin:0 0 8px}
+  .callout p:last-child{margin:0}
+  .callout.warn{border-left-color:var(--warn-line);background:var(--warn-bg);color:var(--warn)}
+
+  /* ---------- pricing ---------- */
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.price{width:100%;min-width:620px;border-collapse:collapse;font-size:.92rem;margin:0}
+  table.price th, table.price td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}
+  table.price thead th{background:var(--panel);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--muted);font-weight:600}
+  table.price tbody th{background:var(--panel);font-weight:500;font-size:.88rem;color:var(--ink);width:31%}
+  table.price .amount{display:block;font-size:1.28rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+  table.price .per{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+  table.price td.pro{background:var(--accent-bg)}
+  table.price thead th.pro{background:var(--accent-bg);color:var(--accent-ink)}
+  p.tablenote{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+
+  /* ---------- footer ---------- */
+  footer.site{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 40px;color:var(--muted);
+    font-size:.86rem;margin-top:56px}
+  footer.site p{margin:0 0 6px}
+  footer.site nav{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 10px;font-size:.86rem}
+  footer.site a{color:var(--accent-ink)}
+
+  @media (max-width:600px){
+    .hero{padding:30px 0 4px}
+    .hero h1{font-size:1.5rem}
+    .topbar{gap:10px}
+    nav.links{order:3;width:100%;gap:14px;font-size:.86rem}
+  }
+  @media print{
+    .switch{display:none}
+    body{background:#fff;color:#000;font-size:11pt}
+    header.site,footer.site,.card{background:#fff}
+    a{color:#000;text-decoration:underline}
+  }
 </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Listing Doctor for Etsy — Privacy Policy</h1>
-    <p>The privacy policy for the Listing Doctor for Etsy Chrome extension lives at
-      <a href="privacy-policy.html">privacy-policy.html</a>.</p>
-    <p class="ko" lang="ko">Listing Doctor for Etsy 크롬 확장프로그램의 개인정보처리방침입니다.
-      자동으로 이동하지 않으면 위 링크를 눌러 주세요.</p>
-    <p><a href="privacy-policy.html">Privacy Policy / 개인정보처리방침 →</a></p>
+
+<header class="site">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html">
+      <img src="icon48.png" alt="" width="28" height="28">
+      <b>Listing Doctor for Etsy™</b>
+    </a>
+    <nav class="links" aria-label="Site">
+      <a href="index.html" aria-current="page"><span class="en">Product</span><span class="ko">제품</span></a>
+      <a class="en" href="index.html#pricing">Pricing</a>
+      <a class="ko" href="index.html#pricing-ko">가격</a>
+      <a href="terms.html"><span class="en">Terms</span><span class="ko">이용약관</span></a>
+      <a href="refund.html"><span class="en">Refunds</span><span class="ko">환불</span></a>
+      <a href="privacy-policy.html"><span class="en">Privacy</span><span class="ko">개인정보</span></a>
+    </nav>
+    <div class="switch" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
   </div>
+</header>
+
+<main class="wrap">
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="en" lang="en">
+
+  <section class="hero">
+    <h1>Audit the Etsy listing in front of you — and see what you keep after Etsy fees.</h1>
+    <p class="lead">
+      Listing Doctor for Etsy™ is a Chrome extension for Etsy sellers. It scores the listing you are
+      looking at out of 100 using only the values the page already shows, and it calculates your real
+      take-home profit from Etsy's published fees. Everything runs inside your browser: no account,
+      no server, nothing uploaded.
+    </p>
+    <ul class="tags">
+      <li>Chrome extension</li>
+      <li>Manifest V3</li>
+      <li>Korean / English</li>
+      <li>KRW / USD</li>
+      <li>Runs locally</li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="https://chromewebstore.google.com/detail/listing-doctor-for-etsy/lclhmpleffmpdbjfpldhdjpaoappicac" rel="noopener">Add to Chrome — free</a>
+      <a class="btn ghost" href="#pricing">See pricing</a>
+    </div>
+    <p class="fineprint">
+      Free edition from the Chrome Web Store. Pro edition: $9.99 per month or $39 once.
+      Digital product — nothing is shipped.
+    </p>
+  </section>
+
+  <h2 class="sec" id="what"><span class="num">1.</span>What it does</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Listing audit</h3>
+      <p>
+        A score out of 100 for the listing on your screen: title length and the first 40 characters,
+        image count, whether a video is present, the description, the displayed price and the
+        digital-download setup. You get a per-area breakdown and the three fixes that matter most.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Take-home fee calculator</h3>
+      <p>
+        Enter sale price, shipping, your cost and the country of your bank account. Get net profit,
+        real margin and the lowest price that still breaks even, using Etsy's published fees
+        (fee table version 2026.12, checked 16 December 2026).
+      </p>
+    </div>
+    <div class="card">
+      <h3>Korean and English</h3>
+      <p>
+        A full Korean interface and KRW display with your own reference exchange rate —
+        built for Korean Etsy sellers, not machine-translated menus.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Local only</h3>
+      <p>
+        The audit reads the open page inside your browser. Nothing is uploaded, there is no account
+        and there is no analytics. The only network request in the Pro edition is the licence check.
+      </p>
+    </div>
+  </div>
+
+  <h2 class="sec" id="how"><span class="num">2.</span>How it works</h2>
+  <ol class="steps">
+    <li>Install the extension from the Chrome Web Store. It is free and needs no account.</li>
+    <li>Open any Etsy listing page and click the extension icon. Press <em>Audit this listing</em>.</li>
+    <li>Read the score and the three fixes. Switch to the calculator tab and enter your cost to see
+      what you actually keep.</li>
+  </ol>
+
+  <h2 class="sec" id="pricing"><span class="num">3.</span>Pricing</h2>
+  <div class="table-scroll">
+    <table class="price">
+      <caption class="en" style="caption-side:top;text-align:left;font-size:.84rem;color:var(--muted);padding-bottom:8px">
+        Prices in US dollars. Etsy sellers, worldwide.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">&nbsp;</th>
+          <th scope="col">Free</th>
+          <th scope="col" class="pro">Pro — monthly</th>
+          <th scope="col" class="pro">Pro — one-time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Price</th>
+          <td><span class="amount">$0</span><span class="per">free edition</span></td>
+          <td class="pro"><span class="amount">$9.99</span><span class="per">per month, billed monthly</span></td>
+          <td class="pro"><span class="amount">$39</span><span class="per">once, lifetime licence</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Fee calculator</th>
+          <td>Unlimited</td>
+          <td class="pro">Unlimited</td>
+          <td class="pro">Unlimited</td>
+        </tr>
+        <tr>
+          <th scope="row">Listing audit</th>
+          <td>Unlimited</td>
+          <td class="pro">Unlimited</td>
+          <td class="pro">Unlimited</td>
+        </tr>
+        <tr>
+          <th scope="row">Korean / English, KRW / USD</th>
+          <td>Included</td>
+          <td class="pro">Included</td>
+          <td class="pro">Included</td>
+        </tr>
+        <tr>
+          <th scope="row">Pro tools<br><span style="font-weight:400;color:var(--muted);font-size:.85em">deeper title analysis (repeated words, comma segments), tag checker (20 characters, duplicates, count), CSV export — in development, version 0.2.0</span></th>
+          <td>—</td>
+          <td class="pro">Included when they ship, no extra charge</td>
+          <td class="pro">Included when they ship, no extra charge</td>
+        </tr>
+        <tr>
+          <th scope="row">Updates</th>
+          <td>Free</td>
+          <td class="pro">While the subscription is active</td>
+          <td class="pro">All future Pro updates</td>
+        </tr>
+        <tr>
+          <th scope="row">Support</th>
+          <td>Email</td>
+          <td class="pro">Email</td>
+          <td class="pro">Email</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tablenote">
+    The listing audit and the fee calculator are free and unlimited for everyone, and Pro does not take
+    that away — buying Pro adds the Pro tools, it does not unlock the basics. The tools marked “in
+    development” are planned for version 0.2.0 and come with a Pro licence at no extra charge when
+    they ship.
+  </p>
+
+  <h3 style="font-size:1rem;margin:30px 0 8px">How buying Pro works</h3>
+  <p style="margin:0 0 10px">
+    Pro is sold through <strong>Dodo Payments</strong>, our merchant of record. Dodo Payments handles
+    the payment, the receipt, sales tax and any refund, and it emails your licence key and receipt
+    immediately after payment. You paste the key into the extension's licence tab to unlock Pro.
+  </p>
+  <div class="callout">
+    <p>
+      <strong>Pro goes on sale with version 0.2.0 of the extension.</strong> We are not taking Pro
+      payments before that version is published, because the licence would not unlock anything yet —
+      the 0.1.0 edition on the Chrome Web Store is already free and unlimited.
+    </p>
+    <p>
+      Want to be told the day it opens? Email
+      <a href="mailto:capostudio.biz@gmail.com?subject=Tell%20me%20when%20Listing%20Doctor%20Pro%20opens">capostudio.biz@gmail.com</a>
+      with the plan you want ($9.99/month or $39 once) and we will reply with the checkout link.
+    </p>
+  </div>
+
+  <h2 class="sec" id="delivery"><span class="num">4.</span>Delivery — digital product, nothing shipped</h2>
+  <div class="callout">
+    <p>
+      Listing Doctor for Etsy™ is software. <strong>There is no physical product and no shipping
+      fee.</strong>
+    </p>
+    <p>
+      <strong>Free edition:</strong> instant access. Install it from the Chrome Web Store and it
+      works immediately — no waiting for a key.
+    </p>
+    <p>
+      <strong>Pro edition:</strong> instant access by email. Dodo Payments emails your licence key and
+      receipt as soon as the payment succeeds, typically within a minute. Enter the key in the
+      extension to unlock Pro. If the email does not arrive, write to us and we will resend it or
+      retrieve it from your Dodo Payments customer portal.
+    </p>
+  </div>
+
+  <h2 class="sec" id="policies"><span class="num">5.</span>Terms, refunds and privacy</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><a href="terms.html">Terms of Service</a></h3>
+      <p>The licence you get, what you may and may not do with the extension, and the limits of our liability.</p>
+    </div>
+    <div class="card">
+      <h3><a href="refund.html">Refund &amp; Cancellation Policy</a></h3>
+      <p>14-day refunds, how to request one, and how to cancel a Pro subscription.</p>
+    </div>
+    <div class="card">
+      <h3><a href="privacy-policy.html">Privacy Policy</a></h3>
+      <p>Exactly what the extension reads, what stays in your browser, and the one licence check that leaves it.</p>
+    </div>
+  </div>
+
+  <h2 class="sec" id="support"><span class="num">6.</span>Contact</h2>
+  <p>
+    Email <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a> — questions, licence
+    problems, refunds and bug reports all go to the same address. We answer within two business days,
+    Monday to Friday, Korea Standard Time.
+  </p>
+
+  <h2 class="sec" id="about"><span class="num">7.</span>Who publishes it</h2>
+  <p>
+    Listing Doctor for Etsy™ is published by Sunguk Ji, trading as CapoStudioGoods, an independent
+    seller based in the Republic of Korea.
+  </p>
+  <p style="font-size:.88rem;color:var(--muted)">
+    Listing Doctor for Etsy™ is an independent tool. It is not affiliated with, endorsed by or
+    sponsored by Etsy, Inc. The name is used only to say that the extension works with Etsy listings.
+    “Etsy” is a trademark of Etsy, Inc. This is not a Google product; Chrome is a trademark of
+    Google LLC.
+  </p>
+
+</div>
+
+<!-- ==================== 한국어 ==================== -->
+<div class="ko" lang="ko">
+
+  <section class="hero">
+    <h1>지금 보고 있는 이츠이 리스팅을 진단하고, 수수료를 떼고 남는 돈을 확인하세요.</h1>
+    <p class="lead">
+      Listing Doctor for Etsy™는 이츠이 셀러를 위한 크롬 확장프로그램입니다. 보고 있는 리스팅을
+      페이지에 이미 표시된 값만으로 100점 만점에 채점하고, 이츠이 공식 수수료로 실제 실수령액을
+      계산합니다. 모든 처리는 사용자 브라우저 안에서 이루어지며, 계정도 서버도 없고 어디로도
+      전송하지 않습니다.
+    </p>
+    <ul class="tags">
+      <li>크롬 확장프로그램</li>
+      <li>Manifest V3</li>
+      <li>한국어 / English</li>
+      <li>원화 / 달러</li>
+      <li>기기 안에서 동작</li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="https://chromewebstore.google.com/detail/listing-doctor-for-etsy/lclhmpleffmpdbjfpldhdjpaoappicac" rel="noopener">크롬에 추가 — 무료</a>
+      <a class="btn ghost" href="#pricing-ko">가격 보기</a>
+    </div>
+    <p class="fineprint">
+      무료판은 크롬 웹 스토어에서 받습니다. Pro는 월 $9.99 또는 평생 $39.
+      디지털 제품이며 배송되는 실물은 없습니다.
+    </p>
+  </section>
+
+  <h2 class="sec" id="what-ko"><span class="num">1.</span>무엇을 하는 제품인가</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>리스팅 진단</h3>
+      <p>
+        화면에 떠 있는 리스팅을 100점 만점으로 채점합니다. 제목 길이와 모바일 미리보기 첫 40자,
+        이미지 수, 동영상 유무, 설명문, 표시 가격, 디지털 다운로드 설정을 봅니다. 항목별 점수와
+        지금 고칠 것 3가지를 함께 보여 줍니다.
+      </p>
+    </div>
+    <div class="card">
+      <h3>실수령액 계산기</h3>
+      <p>
+        판매가·배송비·원가·결제 계좌 국가를 넣으면 순수익, 실마진율, 손익분기 최소 판매가가
+        나옵니다. 이츠이 공식 수수료를 씁니다(수수료 표 버전 2026.12, 2026년 12월 16일 확인).
+      </p>
+    </div>
+    <div class="card">
+      <h3>한국어와 영어</h3>
+      <p>
+        메뉴만 번역한 것이 아니라 한국어 인터페이스와 원화 표시를 갖췄고, 참고 환율을 직접
+        바꿀 수 있습니다. 한국 이츠이 셀러를 위해 만든 도구입니다.
+      </p>
+    </div>
+    <div class="card">
+      <h3>기기 안에서만</h3>
+      <p>
+        진단은 브라우저 안에서 열린 페이지만 읽습니다. 업로드하지 않고, 계정도 분석 도구도 없습니다.
+        Pro판에서 외부로 나가는 요청은 라이선스 확인 한 가지뿐입니다.
+      </p>
+    </div>
+  </div>
+
+  <h2 class="sec" id="how-ko"><span class="num">2.</span>사용 방법</h2>
+  <ol class="steps">
+    <li>크롬 웹 스토어에서 확장프로그램을 설치합니다. 무료이고 계정이 필요 없습니다.</li>
+    <li>이츠이 리스팅 페이지를 열고 툴바 아이콘을 누른 뒤 <em>이 리스팅 진단하기</em>를 실행합니다.</li>
+    <li>점수와 고칠 것 3가지를 확인하고, 계산기 탭에서 원가를 넣어 실제로 남는 돈을 봅니다.</li>
+  </ol>
+
+  <h2 class="sec" id="pricing-ko"><span class="num">3.</span>가격</h2>
+  <div class="table-scroll">
+    <table class="price">
+      <caption class="ko" style="caption-side:top;text-align:left;font-size:.84rem;color:var(--muted);padding-bottom:8px">
+        가격은 미국 달러 기준이며 전 세계 이츠이 셀러에게 같습니다.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">&nbsp;</th>
+          <th scope="col">무료</th>
+          <th scope="col" class="pro">Pro — 월간</th>
+          <th scope="col" class="pro">Pro — 평생</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">가격</th>
+          <td><span class="amount">$0</span><span class="per">무료판</span></td>
+          <td class="pro"><span class="amount">$9.99</span><span class="per">매월 결제, 언제든 취소</span></td>
+          <td class="pro"><span class="amount">$39</span><span class="per">1회 결제, 평생 라이선스</span></td>
+        </tr>
+        <tr>
+          <th scope="row">실수령액 계산기</th>
+          <td>무제한</td>
+          <td class="pro">무제한</td>
+          <td class="pro">무제한</td>
+        </tr>
+        <tr>
+          <th scope="row">리스팅 진단</th>
+          <td>무제한</td>
+          <td class="pro">무제한</td>
+          <td class="pro">무제한</td>
+        </tr>
+        <tr>
+          <th scope="row">한국어 / 영어, 원화 / 달러</th>
+          <td>포함</td>
+          <td class="pro">포함</td>
+          <td class="pro">포함</td>
+        </tr>
+        <tr>
+          <th scope="row">Pro 도구<br><span style="font-weight:400;color:var(--muted);font-size:.85em">제목 심화 분석(반복 단어·쉼표 구간), 태그 점검(20자·중복·개수), CSV 내보내기 — 0.2.0 버전에서 개발 중</span></th>
+          <td>—</td>
+          <td class="pro">출시되는 대로 추가 결제 없이 포함</td>
+          <td class="pro">출시되는 대로 추가 결제 없이 포함</td>
+        </tr>
+        <tr>
+          <th scope="row">업데이트</th>
+          <td>무료</td>
+          <td class="pro">구독 기간 동안</td>
+          <td class="pro">이후 Pro 업데이트 전부</td>
+        </tr>
+        <tr>
+          <th scope="row">지원</th>
+          <td>이메일</td>
+          <td class="pro">이메일</td>
+          <td class="pro">이메일</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tablenote">
+    리스팅 진단과 실수령액 계산기는 누구나 무료·무제한이고, Pro를 사도 그 조건은 그대로입니다.
+    Pro는 기본 기능을 잠그는 대신 Pro 도구를 더하는 요금제입니다. “개발 중”으로 표시된 도구는
+    0.2.0 버전에 예정되어 있으며, 출시되면 Pro 라이선스에 추가 결제 없이 포함됩니다.
+  </p>
+
+  <h3 style="font-size:1rem;margin:30px 0 8px">Pro를 사는 방법</h3>
+  <p style="margin:0 0 10px">
+    Pro는 기록 판매자(merchant of record)인 <strong>Dodo Payments</strong>를 통해 판매합니다.
+    결제, 영수증, 부가세, 환불을 Dodo Payments가 처리하고, 결제가 끝나면 라이선스 키와 영수증을
+    이메일로 보내 줍니다. 받은 키를 확장프로그램의 라이선스 탭에 넣으면 Pro가 열립니다.
+  </p>
+  <div class="callout">
+    <p>
+      <strong>Pro 판매는 확장프로그램 0.2.0 버전과 함께 시작합니다.</strong> 그 전에는 Pro 결제를
+      받지 않습니다. 지금 결제하면 키가 열어 줄 기능이 아직 없기 때문입니다. 크롬 웹 스토어의
+      0.1.0은 이미 무료·무제한입니다.
+    </p>
+    <p>
+      판매가 시작되는 날 안내를 받으려면
+      <a href="mailto:capostudio.biz@gmail.com?subject=Listing%20Doctor%20Pro%20%EC%98%A4%ED%94%88%20%EC%95%88%EB%82%B4%20%EC%9A%94%EC%B2%AD">capostudio.biz@gmail.com</a>
+      으로 원하는 요금제(월 $9.99 또는 평생 $39)를 적어 보내 주세요. 결제 링크를 회신해 드립니다.
+    </p>
+  </div>
+
+  <h2 class="sec" id="delivery-ko"><span class="num">4.</span>제공 방식 — 디지털 제품, 배송 없음</h2>
+  <div class="callout">
+    <p>
+      Listing Doctor for Etsy™는 소프트웨어입니다. <strong>실물 제품이 없고 배송비도 없습니다.</strong>
+    </p>
+    <p>
+      <strong>무료판:</strong> 즉시 사용. 크롬 웹 스토어에서 설치하면 바로 동작하며 키를 기다릴
+      필요가 없습니다.
+    </p>
+    <p>
+      <strong>Pro판:</strong> 이메일로 즉시 제공. 결제가 성사되면 Dodo Payments가 라이선스 키와
+      영수증을 곧바로 보냅니다(보통 1분 이내). 키를 확장프로그램에 넣으면 Pro가 열립니다.
+      메일이 오지 않으면 알려 주세요. 다시 보내 드리거나 Dodo Payments 고객 포털에서 확인해
+      드립니다.
+    </p>
+  </div>
+
+  <h2 class="sec" id="policies-ko"><span class="num">5.</span>약관·환불·개인정보</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><a href="terms.html">이용약관</a></h3>
+      <p>받는 라이선스의 범위, 해도 되는 일과 안 되는 일, 책임의 한계를 적었습니다.</p>
+    </div>
+    <div class="card">
+      <h3><a href="refund.html">환불·취소 정책</a></h3>
+      <p>14일 환불, 요청 방법, Pro 구독 취소 방법을 적었습니다.</p>
+    </div>
+    <div class="card">
+      <h3><a href="privacy-policy.html">개인정보처리방침</a></h3>
+      <p>확장프로그램이 무엇을 읽고, 무엇이 브라우저에 남고, 무엇이 밖으로 나가는지 적었습니다.</p>
+    </div>
+  </div>
+
+  <h2 class="sec" id="support-ko"><span class="num">6.</span>연락처</h2>
+  <p>
+    <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a> — 문의, 라이선스 문제,
+    환불, 버그 신고 모두 이 주소로 받습니다. 한국 시간 기준 평일 이틀 안에 답장합니다.
+  </p>
+
+  <h2 class="sec" id="about-ko"><span class="num">7.</span>만든 사람</h2>
+  <p>
+    Listing Doctor for Etsy™는 대한민국에서 활동하는 개인 판매자 Sunguk Ji(상호 CapoStudioGoods)가
+    게시합니다.
+  </p>
+  <p style="font-size:.88rem;color:var(--muted)">
+    Listing Doctor for Etsy™는 독립 도구입니다. Etsy, Inc.와 제휴·보증·후원 관계가 없습니다.
+    이름은 이 확장프로그램이 이츠이 리스팅과 함께 동작함을 나타내기 위해서만 썼습니다.
+    “Etsy”는 Etsy, Inc.의 상표입니다. 이 제품은 Google 제품이 아니며 Chrome은 Google LLC의
+    상표입니다.
+  </p>
+
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>
+      <strong>Listing Doctor for Etsy™</strong> ·
+      <span class="en">Chrome extension · Free edition and Pro edition · Digital product, no shipping</span>
+      <span class="ko">크롬 확장프로그램 · 무료판과 Pro판 · 디지털 제품, 배송 없음</span>
+    </p>
+    <p>
+      <span class="en">Published by Sunguk Ji, trading as CapoStudioGoods (Republic of Korea). Payments in the Pro edition are handled by Dodo Payments as merchant of record.</span>
+      <span class="ko">게시자 Sunguk Ji(상호 CapoStudioGoods, 대한민국). Pro판 결제는 기록 판매자인 Dodo Payments가 처리합니다.</span>
+    </p>
+    <nav aria-label="Footer">
+      <a href="index.html"><span class="en">Product</span><span class="ko">제품</span></a>
+      <a href="terms.html"><span class="en">Terms of Service</span><span class="ko">이용약관</span></a>
+      <a href="refund.html"><span class="en">Refund &amp; Cancellation Policy</span><span class="ko">환불·취소 정책</span></a>
+      <a href="privacy-policy.html"><span class="en">Privacy Policy</span><span class="ko">개인정보처리방침</span></a>
+      <a href="mailto:capostudio.biz@gmail.com"><span class="en">Contact</span><span class="ko">문의</span></a>
+    </nav>
+    <p>
+      <span class="en">Not affiliated with, endorsed by or sponsored by Etsy, Inc. “Etsy” is a trademark of Etsy, Inc.</span>
+      <span class="ko">Etsy, Inc.와 제휴·보증·후원 관계가 없습니다. “Etsy”는 Etsy, Inc.의 상표입니다.</span>
+    </p>
+    <p><span class="en">Last updated 18 December 2026</span><span class="ko">최종 갱신 2026년 12월 18일</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('.switch button');
+  var titles = {
+    en: 'Listing Doctor for Etsy™ — listing audit and fee calculator for Etsy sellers',
+    ko: 'Listing Doctor for Etsy™ — 이츠이 리스팅 진단과 실수령액 계산기'
+  };
+  function show(lang) {
+    if (lang !== 'ko') lang = 'en';
+    root.setAttribute('data-lang', lang);
+    root.lang = lang;
+    document.title = titles[lang];
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    try { history.replaceState(null, '', lang === 'ko' ? '#ko' : '#en'); } catch (e) {}
+  }
+  Array.prototype.forEach.call(buttons, function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-lang')); });
+  });
+  var hash = (location.hash || '').replace('#', '').toLowerCase();
+  var initial = (hash === 'ko' || hash.indexOf('ko-') === 0 || /-ko$/.test(hash)) ? 'ko'
+    : (hash === 'en' || hash.indexOf('en-') === 0 || /-en$/.test(hash)) ? 'en'
+    : ((navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
+  show(initial);
+})();
+</script>
 </body>
 </html>

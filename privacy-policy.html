@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Listing Doctor for Etsy</title>
-<meta name="description" content="Privacy policy for the Listing Doctor for Etsy Chrome extension. Everything is processed in your browser; this version makes no network requests.">
+<title>Privacy Policy — Listing Doctor for Etsy™</title>
+<meta name="description" content="Privacy policy for the Listing Doctor for Etsy™ Chrome extension. The audit reads the one listing page you open, in your browser. In the Pro edition the only data that leaves your device is your licence key, sent to Dodo Payments to check it.">
 <meta name="robots" content="index,follow">
+<link rel="canonical" href="https://capo7200.github.io/etsy-listing-doctor/privacy-policy.html">
+<link rel="icon" href="icon48.png" type="image/png">
 <style>
   :root{
     --ink:#15181c; --muted:#5b6570; --line:#e3e7ec; --bg:#ffffff;
-    --panel:#f6f8fa; --accent:#0f766e; --accent-ink:#0b5b55; --warn:#8a5a00;
-    --warn-bg:#fff7e6; --warn-line:#f0d9a8;
+    --panel:#f6f8fa; --accent:#0f766e; --accent-ink:#0b5b55; --accent-bg:#eaf6f4;
+    --warn:#8a5a00; --warn-bg:#fff7e6; --warn-line:#f0d9a8;
   }
   @media (prefers-color-scheme: dark){
     :root{
       --ink:#e8ecf1; --muted:#a3adb9; --line:#2a3038; --bg:#12161b;
-      --panel:#181d24; --accent:#4fd1c5; --accent-ink:#7ee0d6; --warn:#f0c674;
-      --warn-bg:#241f14; --warn-line:#4a3d1d;
+      --panel:#181d24; --accent:#4fd1c5; --accent-ink:#7ee0d6; --accent-bg:#132724;
+      --warn:#f0c674; --warn-bg:#241f14; --warn-line:#4a3d1d;
     }
   }
   *{box-sizing:border-box}
@@ -27,71 +29,73 @@
       "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
     word-break:keep-all;
   }
-  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
-  header.hero{border-bottom:1px solid var(--line);background:var(--panel)}
-  .hero-in{padding:34px 0 26px}
-  .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
-  .brand h1{font-size:1.5rem;line-height:1.3;margin:0;letter-spacing:-.01em}
-  .meta{margin:10px 0 0;color:var(--muted);font-size:.9rem}
-  .meta span+span::before{content:"·";margin:0 .5em}
-  .switch{display:inline-flex;margin-top:18px;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
-  .switch button{
-    appearance:none;border:0;background:transparent;color:var(--muted);
-    font:inherit;font-size:.88rem;padding:7px 16px;cursor:pointer;
-  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent-ink)}
+  html[data-lang="en"] .ko, html[data-lang="ko"] .en{display:none !important}
+
+  header.site{border-bottom:1px solid var(--line);background:var(--panel)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand img{width:28px;height:28px;border-radius:7px;display:block}
+  .brand b{font-size:.98rem;letter-spacing:-.01em}
+  nav.links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
+  nav.links a{color:var(--muted);text-decoration:none;padding:3px 0;border-bottom:2px solid transparent}
+  nav.links a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+  nav.links a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+  .switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+  .switch button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;padding:6px 13px;cursor:pointer}
   .switch button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
-  main{padding:28px 0 56px}
-  .lede{
-    border:1px solid var(--line);border-radius:12px;background:var(--panel);
-    padding:16px 18px;margin:0 0 8px;
-  }
-  .lede strong{color:var(--accent-ink)}
-  .notice{
-    border:1px solid var(--warn-line);background:var(--warn-bg);color:var(--warn);
-    border-radius:10px;padding:12px 16px;font-size:.92rem;margin:16px 0 0;
-  }
-  nav.toc{margin:26px 0 8px;padding:16px 18px;border:1px solid var(--line);border-radius:12px}
-  nav.toc h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
-  nav.toc ol{margin:0;padding-left:1.3em;columns:2;column-gap:28px}
+
+  .page-head{padding:34px 0 4px}
+  .page-head h1{font-size:1.6rem;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
+  p.meta{margin:0;color:var(--muted);font-size:.88rem}
+  p.meta span+span::before{content:"·";margin:0 .5em}
+
+  nav.toc{margin:26px 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  nav.toc h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+  nav.toc ol{margin:0;padding-left:1.3em;columns:2;column-gap:26px;font-size:.92rem}
   nav.toc li{margin:2px 0;break-inside:avoid}
   nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
-  nav.toc a:hover,nav.toc a:focus{border-bottom-color:var(--accent)}
-  article{padding-top:6px}
-  article h2{
-    font-size:1.06rem;margin:34px 0 10px;padding-top:6px;letter-spacing:-.01em;
-  }
-  article h2 .num{
-    display:inline-block;min-width:1.7em;color:var(--accent);font-variant-numeric:tabular-nums;
-  }
-  article h3{font-size:.97rem;margin:20px 0 6px;color:var(--ink)}
+  nav.toc a:hover{border-bottom-color:var(--accent)}
+
+  article{padding-bottom:20px}
+  article h2{font-size:1.04rem;margin:32px 0 8px;letter-spacing:-.01em}
+  article h2 .num{display:inline-block;min-width:1.7em;color:var(--accent);font-variant-numeric:tabular-nums}
+  article h3{font-size:.94rem;margin:18px 0 5px}
   p,ul,ol{margin:0 0 12px}
   ul,ol{padding-left:1.25em}
   li{margin:4px 0}
-  a{color:var(--accent-ink)}
-  code{
-    font:.9em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 5px;
-  }
+  .callout{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);
+    border-radius:8px;padding:12px 16px;margin:16px 0;font-size:.93rem}
+  .callout p{margin:0 0 8px}
+  .callout p:last-child{margin:0}
+  .callout.warn{border-left-color:var(--warn-line);background:var(--warn-bg);color:var(--warn)}
   .kv{border:1px solid var(--line);border-radius:10px;padding:2px 16px;margin:14px 0}
   .kv dl{display:grid;grid-template-columns:11em 1fr;gap:6px 14px;margin:14px 0}
-  .kv dt{color:var(--muted);font-size:.9rem}
-  .kv dd{margin:0;font-size:.94rem}
-  footer{border-top:1px solid var(--line);background:var(--panel);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
-  footer p{margin:0 0 6px}
-  .top{display:inline-block;margin-top:10px;font-size:.85rem;color:var(--muted);text-decoration:none}
+  .kv dt{color:var(--muted);font-size:.88rem}
+  .kv dd{margin:0;font-size:.93rem}
+  code{font:.9em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  .top{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--muted);text-decoration:none}
   .top:hover{color:var(--accent)}
-  @media (max-width:560px){
+
+  footer.site{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 40px;color:var(--muted);
+    font-size:.86rem;margin-top:44px}
+  footer.site p{margin:0 0 6px}
+  footer.site nav{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 10px;font-size:.86rem}
+  footer.site a{color:var(--accent-ink)}
+
+  @media (max-width:600px){
     nav.toc ol{columns:1}
     .kv dl{grid-template-columns:1fr;gap:2px 0}
     .kv dt{margin-top:8px}
-    .hero-in{padding:26px 0 20px}
-    .brand h1{font-size:1.25rem}
+    .page-head h1{font-size:1.3rem}
+    nav.links{order:3;width:100%;gap:14px;font-size:.86rem}
   }
   @media print{
     .switch{display:none}
     body{background:#fff;color:#000;font-size:11pt}
-    header.hero,footer{background:#fff}
+    header.site,footer.site{background:#fff}
     article h2{page-break-after:avoid}
     a{color:#000;text-decoration:underline}
   }
@@ -99,93 +103,96 @@
 </head>
 <body>
 
-<header class="hero" id="top">
-  <div class="wrap hero-in">
-    <div class="brand">
-      <span class="dot" aria-hidden="true"></span>
-      <h1>Privacy Policy — Listing Doctor for Etsy</h1>
-    </div>
-    <p class="meta">
-      <span>Chrome extension</span>
-      <span>Version 0.1.0 (free)</span>
-      <span>Effective December 16, 2026</span>
-      <span>Last updated December 16, 2026</span>
-    </p>
+<header class="site" id="top">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html">
+      <img src="icon48.png" alt="" width="28" height="28">
+      <b>Listing Doctor for Etsy™</b>
+    </a>
+    <nav class="links" aria-label="Site">
+      <a href="index.html"><span class="en">Product</span><span class="ko">제품</span></a>
+      <a href="terms.html"><span class="en">Terms</span><span class="ko">이용약관</span></a>
+      <a href="refund.html"><span class="en">Refunds</span><span class="ko">환불</span></a>
+      <a href="privacy-policy.html" aria-current="page"><span class="en">Privacy</span><span class="ko">개인정보</span></a>
+    </nav>
     <div class="switch" role="group" aria-label="Language / 언어">
-      <button type="button" id="btn-en" aria-pressed="true" data-lang="en">English</button>
-      <button type="button" id="btn-ko" aria-pressed="false" data-lang="ko">한국어</button>
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <p class="lede" id="lede-en">
-    <strong>Short version:</strong> Listing Doctor for Etsy reads the Etsy listing page you are looking
-    at, on your own device, and shows you an audit and a fee calculation. Nothing is uploaded.
-    This version has no account, no login and no payment feature, and it makes
-    <strong>no network requests at all</strong>.
-  </p>
-  <p class="lede" id="lede-ko" lang="ko" hidden>
-    <strong>요약:</strong> Listing Doctor for Etsy는 지금 보고 있는 이츠이 리스팅 페이지를 사용자의
-    기기 안에서 읽어 진단 결과와 수수료 계산을 보여 줍니다. 어디로도 전송하지 않습니다.
-    이 버전은 계정·로그인·결제 기능이 없고, <strong>네트워크 요청을 전혀 하지 않습니다</strong>.
-  </p>
+<!-- ==================== ENGLISH ==================== -->
+<div class="en" lang="en">
 
-  <p class="notice" id="notice-en">
-    This policy describes the <strong>free version 0.1.0</strong> as published in the Chrome Web Store.
-    That build contains no subscription, no paid tier and no license-key field.
-  </p>
-  <p class="notice" id="notice-ko" lang="ko" hidden>
-    이 방침은 크롬 웹 스토어에 게시된 <strong>무료 버전 0.1.0</strong>을 기준으로 작성했습니다.
-    이 빌드에는 구독·유료 등급·라이선스 키 입력 기능이 없습니다.
-  </p>
+  <div class="page-head">
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      <span>Listing Doctor for Etsy™ · Chrome extension</span>
+      <span>Versions 0.1.0 (free) and 0.2.0 (Pro)</span>
+      <span>Effective and last updated 18 December 2026</span>
+    </p>
+  </div>
 
-  <!-- ================= ENGLISH ================= -->
-  <article id="doc-en" lang="en">
-
-    <nav class="toc" aria-label="Contents">
-      <h2>Contents</h2>
-      <ol>
-        <li><a href="#en-1">Summary</a></li>
-        <li><a href="#en-2">Who we are</a></li>
-        <li><a href="#en-3">What the extension processes</a></li>
-        <li><a href="#en-4">What the extension does not do</a></li>
-        <li><a href="#en-5">Legal basis</a></li>
-        <li><a href="#en-6">Third-party services</a></li>
-        <li><a href="#en-7">Retention and deletion</a></li>
-        <li><a href="#en-8">Security</a></li>
-        <li><a href="#en-9">Children</a></li>
-        <li><a href="#en-10">International transfers</a></li>
-        <li><a href="#en-11">Your choices and rights</a></li>
-        <li><a href="#en-12">Changes to this policy</a></li>
-        <li><a href="#en-13">Contact</a></li>
-        <li><a href="#en-14">Trademarks</a></li>
-      </ol>
-    </nav>
-
-    <h2 id="en-1"><span class="num">1.</span>Summary</h2>
+  <div class="callout">
     <p>
-      Listing Doctor for Etsy ("the extension", "we", "us") is a Chrome extension that audits the Etsy
+      <strong>Short version:</strong> Listing Doctor for Etsy™ reads the Etsy listing page you are
+      looking at, on your own device, and shows you an audit and a fee calculation. That page content
+      is never uploaded, stored on a server or shared. There is no account and no analytics. In the
+      <strong>free edition (0.1.0)</strong> the extension makes no network request at all. In the
+      <strong>Pro edition (0.2.0)</strong> the only data that leaves your device is your licence key,
+      sent over HTTPS to Dodo Payments to check that it is valid.
+    </p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#p1">Summary</a></li>
+      <li><a href="#p2">Who we are</a></li>
+      <li><a href="#p3">What the extension processes</a></li>
+      <li><a href="#p4">What it does not do</a></li>
+      <li><a href="#p5">Payments and orders</a></li>
+      <li><a href="#p6">Legal basis</a></li>
+      <li><a href="#p7">Third-party services</a></li>
+      <li><a href="#p8">Retention and deletion</a></li>
+      <li><a href="#p9">Security</a></li>
+      <li><a href="#p10">Children</a></li>
+      <li><a href="#p11">International transfers</a></li>
+      <li><a href="#p12">Your choices and rights</a></li>
+      <li><a href="#p13">Changes to this policy</a></li>
+      <li><a href="#p14">Contact</a></li>
+      <li><a href="#p15">Trademarks</a></li>
+    </ol>
+  </nav>
+
+  <article>
+
+    <h2 id="p1"><span class="num">1.</span>Summary</h2>
+    <p>
+      Listing Doctor for Etsy™ (“the extension”, “we”, “us”) is a Chrome extension that audits the Etsy
       listing you are viewing and calculates what you keep after Etsy's fees. It is built to work
-      entirely inside your browser. We do not operate a server, we do not have user accounts, and
-      we do not collect, sell or share your personal data.
+      inside your browser. We do not operate a server of our own, we do not have user accounts, and we
+      do not collect, sell or share your personal data.
     </p>
 
-    <h2 id="en-2"><span class="num">2.</span>Who we are</h2>
+    <h2 id="p2"><span class="num">2.</span>Who we are</h2>
     <p>
-      The extension is published by 지성욱 (Jiseong Uk), trading as CapoStudioGoods
-      (GitHub <a href="https://github.com/capo7200" rel="noopener">@capo7200</a>).
-      For any privacy question or request, write to
-      <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a>.
+      The extension is published by <strong>Sunguk Ji</strong>, trading as
+      <strong>CapoStudioGoods</strong>, an independent seller in the Republic of Korea. For any
+      privacy question or request, write to
+      <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a>. We answer within two
+      business days.
     </p>
 
-    <h2 id="en-3"><span class="num">3.</span>What the extension processes</h2>
+    <h2 id="p3"><span class="num">3.</span>What the extension processes</h2>
 
     <h3>3.1 Page content you ask it to audit — processed locally, never sent</h3>
     <p>
       When you click the toolbar icon on an Etsy listing page (an address of the form
-      <code>etsy.com/listing/…</code>) and press "Audit this listing", the extension injects a
+      <code>etsy.com/listing/…</code>) and press “Audit this listing”, the extension injects a
       read-only script into that one tab. The script reads only values the page already displays:
     </p>
     <ul>
@@ -195,62 +202,94 @@
       <li>the description text (length, number of lines, first 160 characters);</li>
       <li>the displayed price, its currency, the original price if shown, and whether the price is
         displayed with VAT included;</li>
-      <li>the "Digital download / Digital file type(s)" label, if shown;</li>
-      <li>tags, only if the page displays them (Etsy normally does not show tags on a public
-        listing page);</li>
-      <li>signals the page displays, such as favourites, number of carts, reviews, rating and
-        listed date;</li>
+      <li>the “Digital download / Digital file type(s)” label, if shown;</li>
+      <li>tags, only if the page displays them (Etsy normally does not show tags on a public listing
+        page);</li>
+      <li>signals the page displays, such as favourites, number of carts, reviews, rating and listed
+        date;</li>
       <li>the shop name and category shown on the page.</li>
     </ul>
     <p>
       These values are used for one purpose: to calculate and display your audit result in the
-      extension popup. They are not uploaded, not transmitted to us or to anyone else, and not
-      saved to storage. They disappear when the popup closes or the result is replaced.
+      extension popup. They are not uploaded, not transmitted to us or to anyone else, and not saved to
+      storage. They disappear when the popup closes or the result is replaced.
     </p>
 
     <h3>3.2 What is stored in your browser</h3>
     <p>
-      The extension stores the following in <code>chrome.storage.local</code> on your own device,
-      under the key <code>etd.settings</code>:
+      The extension stores the following in <code>chrome.storage.local</code> on your own device, under
+      the key <code>etd.settings</code>:
     </p>
     <ul>
       <li><strong>Your settings</strong> — interface language (Korean/English), display currency
-        (KRW/USD), your reference exchange rate (KRW per USD), and your calculator inputs (sale
-        price, shipping, cost, bank-account country, Offsite Ads option, and whether currency
-        conversion and the listing fee are included).</li>
+        (KRW/USD), your reference exchange rate (KRW per USD), and your calculator inputs (sale price,
+        shipping, cost, bank-account country, Offsite Ads option, and whether currency conversion and
+        the listing fee are included);</li>
+      <li><strong>In the Pro edition only</strong> — the licence key you enter, the device instance ID
+        Dodo Payments issued for this browser, and the result of the last licence check (active or not,
+        and which plan). These are kept under the key <code>etd.license_instance</code>.</li>
     </ul>
     <p>
       This storage is local to your browser profile and is not synchronised across devices
-      (<code>chrome.storage.local</code>, not <code>storage.sync</code>). We cannot access it. It
-      stays in your browser until you change or clear it, or uninstall the extension.
-      Audits themselves use no quota in this version: the free edition has no daily or total
-      limit on audits.
+      (<code>chrome.storage.local</code>, not <code>storage.sync</code>). We cannot access it. It stays
+      in your browser until you change or clear it, or uninstall the extension.
     </p>
 
-    <h3>3.3 Network requests — none</h3>
+    <h3>3.3 Network requests — free edition: none</h3>
     <p>
-      The audit, the fee calculator and your settings make <strong>no network requests</strong>.
-      There is no analytics, no telemetry, no crash reporting, no advertising, no remote code and
-      no payment or license check. The extension does not contain the address of any server to
-      send data to.
+      Version 0.1.0, the free edition on the Chrome Web Store, makes <strong>no network requests</strong>.
+      There is no analytics, no telemetry, no crash reporting, no advertising, no remote code and no
+      payment or licence check. That build contains the address of no server.
     </p>
 
-    <h2 id="en-4"><span class="num">4.</span>What the extension does not do</h2>
+    <h3>3.4 Network requests — Pro edition: the licence check only</h3>
+    <p>
+      From version 0.2.0, the Pro edition makes exactly one kind of network request: when you enter a
+      licence key, or open the extension with a key already stored, the key is sent over HTTPS to
+      <strong>Dodo Payments</strong>, our payment provider, to ask whether it is valid. The first time a
+      key is entered it goes to <code>live.dodopayments.com/licenses/activate</code>; every later check
+      goes to <code>live.dodopayments.com/licenses/validate</code>. The request contains only:
+    </p>
     <ul>
-      <li>It does not collect personal information from you: no name, email address, postal
-        address, phone number or payment card data.</li>
+      <li>the licence key you entered;</li>
+      <li>the Dodo Payments product it belongs to;</li>
+      <li>the device instance ID Dodo Payments issues for this browser on activation
+        (<code>license_key_instance_id</code>), so that a key is activated once and only checked
+        afterwards.</li>
+    </ul>
+    <p>
+      The answer tells the extension whether the key is active and which plan it is. That answer is
+      stored locally, as described above. The request does <strong>not</strong> contain any page
+      content, listing data, audit result, browsing history, your name, your email address or your
+      payment details. Nothing about what you audit ever leaves your device, with or without a licence.
+    </p>
+    <div class="callout">
+      <p>
+        If you never buy or enter a licence key, the extension never contacts any server — the free
+        edition's behaviour is unchanged even after you install 0.2.0.
+      </p>
+      <p>
+        These licence addresses are Dodo Payments' public API and allow a call from the extension, so
+        the extension does <strong>not</strong> ask for access to any website: there is no
+        <code>host_permissions</code> entry in the manifest, neither in 0.1.0 nor in 0.2.0.
+      </p>
+    </div>
+
+    <h2 id="p4"><span class="num">4.</span>What it does not do</h2>
+    <ul>
+      <li>It does not collect personal information from you: no name, email address, postal address,
+        phone number or payment card data.</li>
       <li>It does not use cookies, analytics, fingerprinting, tracking pixels or advertising.</li>
       <li>It does not sell, rent or share data with data brokers or any other third party.</li>
-      <li>It does not load or execute remote code; every line of code it runs is inside the
-        installed package.</li>
-      <li>It does not request host permissions (<code>host_permissions</code> is empty) and does
-        not monitor websites in the background. Access to a page is granted temporarily through
-        <code>activeTab</code> when you click the extension icon.</li>
-      <li>It does not read pages other than Etsy listing pages, and it does not automate any
-        action on Etsy: no clicking, no messaging, no posting, no bulk collection.</li>
+      <li>It does not load or execute remote code; every line of code it runs is inside the installed
+        package.</li>
+      <li>It does not watch websites in the background. It reads a page only when you click the
+        extension icon, through <code>activeTab</code>.</li>
+      <li>It does not read pages other than the Etsy listing page you are on, and it does not automate
+        any action on Etsy: no clicking, no messaging, no posting, no bulk collection.</li>
       <li>It does not estimate your views or sales, and it does not create data about your shop.</li>
     </ul>
-    <p>The extension requests three permissions, each with one purpose:</p>
+    <p>The extension requests these permissions, each with one purpose:</p>
     <div class="kv">
       <dl>
         <dt><code>activeTab</code></dt>
@@ -258,150 +297,215 @@
         <dt><code>scripting</code></dt>
         <dd>Inject the bundled, read-only collector script into that tab.</dd>
         <dt><code>storage</code></dt>
-        <dd>Keep your settings in your own browser.</dd>
+        <dd>Keep your settings, and in the Pro edition your licence key and its check result, in your
+          own browser.</dd>
+        <dt>Site access (<code>host_permissions</code>)</dt>
+        <dd>None. Neither version asks for access to any website. The licence check in 3.4 works
+          because Dodo Payments' licence addresses are public and accept the call; if that ever
+          changed, the extension would have to declare access first and this policy would be updated
+          before such a version shipped.</dd>
       </dl>
     </div>
 
-    <h2 id="en-5"><span class="num">5.</span>Legal basis</h2>
+    <h2 id="p5"><span class="num">5.</span>Payments and orders</h2>
     <p>
-      Where applicable law (for example the EU GDPR or the Korean Personal Information Protection
-      Act) requires a legal basis, we rely on your request when you ask for an audit or a
-      calculation, and on our legitimate interest in providing a tool that processes data on your
-      own device. We do not profile you and we do not make automated decisions about you.
+      Pro licences are sold by <strong>Dodo Payments</strong> as the merchant of record. When you buy,
+      you give your details to Dodo Payments, not to the extension. Dodo Payments collects your name,
+      email address, billing address, payment details and any tax information it needs, and handles
+      the payment, the invoice and any refund under its own privacy policy.
     </p>
-
-    <h2 id="en-6"><span class="num">6.</span>Third-party services</h2>
     <p>
-      The extension's only third-party service is the <strong>Google Chrome Web Store</strong>,
-      which distributes the extension; the store listing and installation are provided by Google
-      under Google's privacy policy. The extension itself contains no other third-party service,
-      SDK, payment processor or analytics provider, and it contacts no one.
+      We receive the order information a seller normally sees in Dodo Payments' dashboard — the email
+      address you paid with, an order and payment ID, the product, the amount, the currency, your
+      country and the licence key issued — so that we can answer support questions, resend a lost key
+      and issue refunds.
     </p>
-
-    <h2 id="en-7"><span class="num">7.</span>Retention and deletion</h2>
     <ul>
-      <li><strong>Page content read for an audit:</strong> not retained anywhere.</li>
-      <li><strong>Settings:</strong> kept in your browser's local storage until you change them,
-        clear the extension's data, or uninstall the extension.</li>
+      <li>We never see or store your full card number or your card's security code.</li>
+      <li>We do not use your email address for marketing. We write to you only about your order or a
+        support request you started.</li>
+      <li>Dodo Payments' privacy policy: <a href="https://dodopayments.com/privacy-policy" rel="noopener">dodopayments.com/privacy-policy</a>.</li>
+    </ul>
+
+    <h2 id="p6"><span class="num">6.</span>Legal basis</h2>
+    <p>
+      Where applicable law (for example the EU GDPR or the Korean Personal Information Protection Act)
+      requires a legal basis, we rely on your request when you ask for an audit, a calculation or a
+      licence check; on the contract between us when you buy a licence; and on our legitimate interest
+      in providing a tool that processes data on your own device. We do not profile you and we do not
+      make automated decisions about you.
+    </p>
+
+    <h2 id="p7"><span class="num">7.</span>Third-party services</h2>
+    <p>
+      The extension uses two third-party services, and no others:
+    </p>
+    <ul>
+      <li><strong>Google Chrome Web Store</strong> distributes the extension; the store listing and the
+        installation are provided by Google under Google's privacy policy.</li>
+      <li><strong>Dodo Payments</strong> sells and bills Pro licences and answers the licence check in
+        3.4.</li>
     </ul>
     <p>
-      We keep no copy of this data on any server, so there is nothing for us to delete on your
-      behalf. Uninstalling the extension or clearing its data in Chrome removes everything it
-      stored.
+      There is no other SDK, analytics provider, advertising network or data broker in the extension,
+      and it contacts no other server.
     </p>
 
-    <h2 id="en-8"><span class="num">8.</span>Security</h2>
+    <h2 id="p8"><span class="num">8.</span>Retention and deletion</h2>
+    <ul>
+      <li><strong>Page content read for an audit:</strong> not retained anywhere.</li>
+      <li><strong>Settings, licence key and its check result:</strong> kept in your browser's local
+        storage until you change them, clear the extension's data, or uninstall the extension.</li>
+      <li><strong>Order records:</strong> kept by Dodo Payments as merchant of record under its own
+        policy, and by us for as long as Korean tax and accounting law requires (five years for
+        transaction records).</li>
+      <li><strong>Support email:</strong> deleted within twelve months after the conversation ends,
+        unless it is part of an order record we must keep.</li>
+    </ul>
     <p>
-      The small amount of data the extension keeps stays in Chrome's local extension storage on
-      your device, protected by your browser profile and by your device's security. Because we
-      hold no user data and the extension sends nothing anywhere, there is no server of ours to
-      breach.
+      We hold no copy of your audit data on any server, so there is nothing for us to delete on your
+      behalf. Uninstalling the extension or clearing its data in Chrome removes everything it stored.
     </p>
 
-    <h2 id="en-9"><span class="num">9.</span>Children</h2>
+    <h2 id="p9"><span class="num">9.</span>Security</h2>
+    <p>
+      The small amount of data the extension keeps stays in Chrome's local extension storage on your
+      device, protected by your browser profile and your device's security. The licence check travels
+      over HTTPS and carries only the key. Because we hold no user database and the extension sends no
+      page content anywhere, there is no server of ours holding your audit data to breach.
+    </p>
+
+    <h2 id="p10"><span class="num">10.</span>Children</h2>
     <p>
       The extension is intended for Etsy sellers and is not directed to children under 13 (or the
       minimum age required in your country). We do not knowingly collect data from children.
     </p>
 
-    <h2 id="en-10"><span class="num">10.</span>International transfers</h2>
+    <h2 id="p11"><span class="num">11.</span>International transfers</h2>
     <p>
-      We do not transfer your data internationally, because we never receive it. The extension
-      runs on your device and communicates with no server.
+      Page content and audit results are never transferred anywhere. A licence check is sent to Dodo
+      Payments, which processes it on servers outside the Republic of Korea under its own safeguards.
+      Payment and order data you give Dodo Payments at checkout is transferred to Dodo Payments in the
+      same way.
     </p>
 
-    <h2 id="en-11"><span class="num">11.</span>Your choices and rights</h2>
+    <h2 id="p12"><span class="num">12.</span>Your choices and rights</h2>
     <p>You can:</p>
     <ul>
       <li>change your language, currency and calculator settings inside the extension;</li>
       <li>clear the extension's local data from Chrome's extension settings, or uninstall the
-        extension, which deletes everything it stored;</li>
+        extension, which deletes everything it stored — including any licence key;</li>
+      <li>ask us for a copy of the order and support information we hold about you, ask us to correct
+        it, or ask us to delete it where we are not required to keep it;</li>
       <li>write to <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a> with any
         question or request about privacy.</li>
     </ul>
     <p>
-      Depending on where you live, you may have rights of access, correction, deletion,
-      restriction of processing or objection. Because we do not hold your data, we will usually
-      point you to the browser controls that delete it locally.
+      Depending on where you live, you may have rights of access, correction, deletion, restriction of
+      processing, portability or objection, and the right to complain to your data protection authority
+      (in Korea, the Personal Information Protection Commission). Because we do not hold your audit
+      data, we will usually point you to the browser controls that delete it locally.
     </p>
 
-    <h2 id="en-12"><span class="num">12.</span>Changes to this policy</h2>
+    <h2 id="p13"><span class="num">13.</span>Changes to this policy</h2>
     <p>
-      We may update this policy when the extension changes. The new version is posted at this URL
-      and the "Last updated" date above is changed. Material changes will be disclosed in the
-      extension's store listing and, where appropriate, inside the extension before they take
-      effect.
+      We may update this policy when the extension changes. The new version is posted at this address
+      and the “Last updated” date is changed. Material changes will be disclosed in the extension's
+      store listing and, where appropriate, inside the extension before they take effect.
     </p>
     <p>
-      One change is already planned and is not part of the version described here: a future
-      update may add an optional paid plan. If it does, and only then, the license key you type
-      would be sent over HTTPS to the payment provider solely to check whether the key is valid —
-      no page content, audit result or other personal data. This policy will be updated, with a
-      new "Last updated" date, before any such version is published.
+      This version already includes the change that was announced in the previous policy: with the Pro
+      edition (0.2.0) a licence key is sent over HTTPS to Dodo Payments to check it, as described in
+      3.4. The version on the Chrome Web Store today (0.1.0) makes no network request at all.
     </p>
 
-    <h2 id="en-13"><span class="num">13.</span>Contact</h2>
+    <h2 id="p14"><span class="num">14.</span>Contact</h2>
     <p>
       Email: <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a><br>
-      Developer: 지성욱 (Jiseong Uk) · CapoStudioGoods · GitHub
-      <a href="https://github.com/capo7200" rel="noopener">@capo7200</a>
+      Publisher: Sunguk Ji · CapoStudioGoods · Republic of Korea
     </p>
 
-    <h2 id="en-14"><span class="num">14.</span>Trademarks</h2>
+    <h2 id="p15"><span class="num">15.</span>Trademarks</h2>
     <p>
-      Listing Doctor for Etsy is an independent tool. It is not affiliated with, endorsed by or
-      sponsored by Etsy, Inc. "Etsy" is a trademark of Etsy, Inc. The extension is not a Google
-      product; Chrome is a trademark of Google LLC.
+      Listing Doctor for Etsy™ is an independent tool. It is not affiliated with, endorsed by or
+      sponsored by Etsy, Inc. The name “Listing Doctor for Etsy™” is used only to indicate that the
+      extension works with Etsy listings. “Etsy” is a trademark of Etsy, Inc. The extension is not a
+      Google product; Chrome is a trademark of Google LLC.
     </p>
 
     <a class="top" href="#top">↑ Back to top</a>
   </article>
 
-  <!-- ================= 한국어 ================= -->
-  <article id="doc-ko" lang="ko" hidden>
+</div>
 
-    <nav class="toc" aria-label="목차">
-      <h2>목차</h2>
-      <ol>
-        <li><a href="#ko-1">요약</a></li>
-        <li><a href="#ko-2">사업자 정보</a></li>
-        <li><a href="#ko-3">확장프로그램이 처리하는 정보</a></li>
-        <li><a href="#ko-4">확장프로그램이 하지 않는 일</a></li>
-        <li><a href="#ko-5">처리의 법적 근거</a></li>
-        <li><a href="#ko-6">제3자 서비스</a></li>
-        <li><a href="#ko-7">보관 및 삭제</a></li>
-        <li><a href="#ko-8">안전성</a></li>
-        <li><a href="#ko-9">아동</a></li>
-        <li><a href="#ko-10">국외 이전</a></li>
-        <li><a href="#ko-11">이용자의 선택과 권리</a></li>
-        <li><a href="#ko-12">방침 변경</a></li>
-        <li><a href="#ko-13">연락처</a></li>
-        <li><a href="#ko-14">상표</a></li>
-      </ol>
-    </nav>
+<!-- ==================== 한국어 ==================== -->
+<div class="ko" lang="ko">
 
-    <h2 id="ko-1"><span class="num">1.</span>요약</h2>
+  <div class="page-head">
+    <h1>개인정보처리방침</h1>
+    <p class="meta">
+      <span>Listing Doctor for Etsy™ · 크롬 확장프로그램</span>
+      <span>0.1.0(무료) 및 0.2.0(Pro) 버전</span>
+      <span>2026년 12월 18일 시행·최종 갱신</span>
+    </p>
+  </div>
+
+  <div class="callout">
     <p>
-      Listing Doctor for Etsy(이하 "확장프로그램")는 사용자가 보고 있는 이츠이 리스팅을 진단하고
+      <strong>요약:</strong> Listing Doctor for Etsy™는 지금 보고 있는 이츠이 리스팅 페이지를 사용자
+      기기 안에서 읽어 진단 결과와 수수료 계산을 보여 줍니다. 그 페이지 내용은 업로드되지 않고
+      서버에 저장되지 않으며 누구에게도 전달되지 않습니다. 계정도 분석 도구도 없습니다.
+      <strong>무료판(0.1.0)</strong>은 네트워크 요청을 전혀 하지 않습니다. <strong>Pro판(0.2.0)</strong>에서
+      기기 밖으로 나가는 정보는 사용자가 입력한 라이선스 키 하나이며, 유효한지 확인하기 위해
+      HTTPS로 Dodo Payments에 전송됩니다.
+    </p>
+  </div>
+
+  <nav class="toc" aria-label="목차">
+    <h2>목차</h2>
+    <ol>
+      <li><a href="#q1">요약</a></li>
+      <li><a href="#q2">사업자 정보</a></li>
+      <li><a href="#q3">확장프로그램이 처리하는 정보</a></li>
+      <li><a href="#q4">하지 않는 일</a></li>
+      <li><a href="#q5">결제와 주문</a></li>
+      <li><a href="#q6">처리의 법적 근거</a></li>
+      <li><a href="#q7">제3자 서비스</a></li>
+      <li><a href="#q8">보관 및 삭제</a></li>
+      <li><a href="#q9">안전성</a></li>
+      <li><a href="#q10">아동</a></li>
+      <li><a href="#q11">국외 이전</a></li>
+      <li><a href="#q12">이용자의 선택과 권리</a></li>
+      <li><a href="#q13">방침 변경</a></li>
+      <li><a href="#q14">연락처</a></li>
+      <li><a href="#q15">상표</a></li>
+    </ol>
+  </nav>
+
+  <article>
+
+    <h2 id="q1"><span class="num">1.</span>요약</h2>
+    <p>
+      Listing Doctor for Etsy™(이하 “확장프로그램”)는 사용자가 보고 있는 이츠이 리스팅을 진단하고
       이츠이 수수료를 뺀 실수령액을 계산하는 크롬 확장프로그램입니다. 브라우저 안에서만 동작하도록
-      만들었습니다. 저희는 서버를 운영하지 않고 사용자 계정이 없으며, 개인정보를 수집·판매·공유하지
+      만들었습니다. 저희는 자체 서버를 운영하지 않고 사용자 계정이 없으며, 개인정보를 수집·판매·공유하지
       않습니다.
     </p>
 
-    <h2 id="ko-2"><span class="num">2.</span>사업자 정보</h2>
+    <h2 id="q2"><span class="num">2.</span>사업자 정보</h2>
     <p>
-      이 확장프로그램은 지성욱(상호 CapoStudioGoods, GitHub
-      <a href="https://github.com/capo7200" rel="noopener">@capo7200</a>)이 게시합니다. 개인정보에
-      관한 문의는 <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a>으로
-      주시기 바랍니다.
+      이 확장프로그램은 대한민국에서 활동하는 개인 판매자 <strong>Sunguk Ji</strong>(상호
+      <strong>CapoStudioGoods</strong>)가 게시합니다. 개인정보에 관한 문의는
+      <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a>으로 주시기 바랍니다.
+      영업일 기준 이틀 안에 답장합니다.
     </p>
 
-    <h2 id="ko-3"><span class="num">3.</span>확장프로그램이 처리하는 정보</h2>
+    <h2 id="q3"><span class="num">3.</span>확장프로그램이 처리하는 정보</h2>
 
     <h3>3.1 진단을 요청한 페이지 내용 — 기기 안에서 처리, 외부 전송 없음</h3>
     <p>
       사용자가 이츠이 리스팅 페이지(<code>etsy.com/listing/…</code> 주소)에서 툴바 아이콘을 누르고
-      "이 리스팅 진단하기"를 실행하면, 확장프로그램은 그 탭 하나에 읽기 전용 스크립트를 넣습니다.
+      “이 리스팅 진단하기”를 실행하면, 확장프로그램은 그 탭 하나에 읽기 전용 스크립트를 넣습니다.
       스크립트는 페이지에 이미 표시된 값만 읽습니다.
     </p>
     <ul>
@@ -410,7 +514,7 @@
       <li>상품 이미지 수와 동영상 유무</li>
       <li>설명문 길이·줄 수·첫 160자</li>
       <li>표시된 가격, 통화, 표시된 경우 정가, VAT 포함 표시 여부</li>
-      <li>표시된 경우 "디지털 다운로드 / 파일 형식" 문구</li>
+      <li>표시된 경우 “디지털 다운로드 / 파일 형식” 문구</li>
       <li>페이지에 표시된 경우에만 태그(이츠이는 보통 공개 리스팅 페이지에 태그를 표시하지 않습니다)</li>
       <li>찜 수, 장바구니 수, 리뷰 수, 평점, 등록일 등 페이지에 표시된 신호</li>
       <li>페이지에 표시된 샵 이름과 카테고리</li>
@@ -429,37 +533,70 @@
     <ul>
       <li><strong>설정</strong> — 인터페이스 언어(한국어/영어), 표시 통화(원/달러), 참고
         환율(원/$), 계산기 입력값(판매가, 배송비, 원가, 결제 계좌 국가, Offsite Ads 선택,
-        환전·리스팅 수수료 포함 여부).</li>
+        환전·리스팅 수수료 포함 여부)</li>
+      <li><strong>Pro판에 한해</strong> — 사용자가 입력한 라이선스 키, Dodo Payments가 이 브라우저에
+        발급한 기기 인스턴스 ID, 마지막 라이선스 확인 결과(유효 여부와 요금제). 이 값들은
+        <code>etd.license_instance</code> 키로 저장합니다.</li>
     </ul>
     <p>
       이 저장소는 사용자 브라우저 프로필 안에만 있으며 기기 간에 동기화되지 않습니다
       (<code>chrome.storage.local</code>, <code>storage.sync</code> 아님). 저희는 접근할 수
       없습니다. 사용자가 변경·삭제하거나 확장프로그램을 제거할 때까지 브라우저에 남습니다.
-      이 버전은 진단 횟수 제한이 없으므로 따로 남기는 사용 횟수도 없습니다.
     </p>
 
-    <h3>3.3 네트워크 요청 — 없음</h3>
+    <h3>3.3 네트워크 요청 — 무료판은 없음</h3>
     <p>
-      진단, 실수령 계산기, 설정은 <strong>네트워크 요청을 전혀 하지 않습니다.</strong> 분석 도구,
-      원격 측정, 오류 보고, 광고, 원격 코드, 결제·라이선스 확인이 모두 없습니다. 확장프로그램
-      안에는 데이터를 보낼 서버 주소 자체가 들어 있지 않습니다.
+      크롬 웹 스토어에 게시된 무료판 0.1.0은 <strong>네트워크 요청을 전혀 하지 않습니다.</strong>
+      분석 도구, 원격 측정, 오류 보고, 광고, 원격 코드, 결제·라이선스 확인이 모두 없으며, 데이터를
+      보낼 서버 주소 자체가 들어 있지 않습니다.
     </p>
 
-    <h2 id="ko-4"><span class="num">4.</span>확장프로그램이 하지 않는 일</h2>
+    <h3>3.4 네트워크 요청 — Pro판은 라이선스 확인 한 가지</h3>
+    <p>
+      0.2.0 버전부터 Pro판은 한 종류의 네트워크 요청만 합니다. 라이선스 키를 입력할 때, 또는 이미
+      저장된 키가 있는 상태로 확장프로그램을 열 때, 그 키가 유효한지 묻기 위해
+      <strong>Dodo Payments</strong>로 HTTPS 전송합니다. 키를 처음 넣을 때는
+      <code>live.dodopayments.com/licenses/activate</code>, 그 뒤 확인은
+      <code>live.dodopayments.com/licenses/validate</code>로 갑니다. 담기는 내용은 다음 세 가지뿐입니다.
+    </p>
+    <ul>
+      <li>사용자가 입력한 라이선스 키</li>
+      <li>그 키가 속한 Dodo Payments 상품</li>
+      <li>활성화할 때 Dodo Payments가 이 브라우저에 발급하는 기기 인스턴스 ID
+        (<code>license_key_instance_id</code>) — 키를 매번 다시 활성화하지 않고 확인만 하기 위한 값</li>
+    </ul>
+    <p>
+      응답은 키가 유효한지와 요금제를 알려 주며, 그 결과만 위 3.2와 같이 로컬에 저장합니다. 이
+      요청에는 페이지 내용, 리스팅 데이터, 진단 결과, 방문 기록, 이름, 이메일 주소, 결제 정보가
+      <strong>들어가지 않습니다</strong>. 라이선스가 있든 없든, 사용자가 무엇을 진단하는지는 기기
+      밖으로 나가지 않습니다.
+    </p>
+    <div class="callout">
+      <p>
+        라이선스 키를 사거나 입력하지 않으면 확장프로그램은 어떤 서버와도 통신하지 않습니다.
+        0.2.0을 설치해도 무료 사용 방식은 그대로입니다.
+      </p>
+      <p>
+        이 라이선스 주소는 Dodo Payments의 공개 API이며 확장프로그램에서의 호출을 허용합니다.
+        그래서 확장프로그램은 어떤 웹사이트 접근도 요청하지 않습니다. 0.1.0과 0.2.0 모두
+        <code>manifest.json</code>에 <code>host_permissions</code>가 없습니다.
+      </p>
+    </div>
+
+    <h2 id="q4"><span class="num">4.</span>하지 않는 일</h2>
     <ul>
       <li>이름·이메일·주소·전화번호·결제 카드 정보 등 개인정보를 수집하지 않습니다.</li>
       <li>쿠키, 분석 도구, 핑거프린팅, 추적 픽셀, 광고를 사용하지 않습니다.</li>
       <li>데이터를 판매·대여하거나 데이터 브로커 등 제3자에게 제공하지 않습니다.</li>
       <li>원격 코드를 불러오거나 실행하지 않습니다. 실행되는 모든 코드는 설치된 패키지 안에
         있습니다.</li>
-      <li><code>host_permissions</code>를 요청하지 않고 백그라운드에서 웹사이트를 감시하지
-        않습니다. 페이지 접근은 사용자가 아이콘을 누를 때 <code>activeTab</code>으로 일시
-        허용됩니다.</li>
-      <li>이츠이 리스팅 페이지가 아닌 페이지를 읽지 않고, 이츠이에서 어떤 동작도 자동화하지
-        않습니다. 클릭·메시지·게시·대량 수집이 없습니다.</li>
+      <li>백그라운드에서 웹사이트를 감시하지 않습니다. 페이지는 사용자가 아이콘을 누를 때
+        <code>activeTab</code>으로 그때만 읽습니다.</li>
+      <li>지금 보고 있는 이츠이 리스팅 페이지 외의 페이지를 읽지 않고, 이츠이에서 어떤 동작도
+        자동화하지 않습니다. 클릭·메시지·게시·대량 수집이 없습니다.</li>
       <li>조회수나 매출을 추정하지 않고, 샵에 대한 데이터를 만들지 않습니다.</li>
     </ul>
-    <p>권한은 3개만 요청하며, 각각 용도가 하나입니다.</p>
+    <p>요청하는 권한과 각각의 용도는 다음과 같습니다.</p>
     <div class="kv">
       <dl>
         <dt><code>activeTab</code></dt>
@@ -467,162 +604,197 @@
         <dt><code>scripting</code></dt>
         <dd>패키지에 포함된 읽기 전용 수집 스크립트를 그 탭에 넣습니다.</dd>
         <dt><code>storage</code></dt>
-        <dd>설정을 사용자 브라우저에 저장합니다.</dd>
+        <dd>설정과, Pro판에서는 라이선스 키·확인 결과를 사용자 브라우저에 저장합니다.</dd>
+        <dt>사이트 접근 권한(<code>host_permissions</code>)</dt>
+        <dd>없음. 두 버전 모두 어떤 웹사이트 접근도 요청하지 않습니다. 3.4의 라이선스 확인은
+          Dodo Payments의 라이선스 주소가 공개되어 있고 호출을 허용하기 때문에 동작합니다. 그
+          상황이 바뀌면 확장프로그램이 먼저 접근 권한을 선언해야 하며, 그 버전을 내보내기 전에 이
+          방침을 먼저 고칩니다.</dd>
       </dl>
     </div>
 
-    <h2 id="ko-5"><span class="num">5.</span>처리의 법적 근거</h2>
+    <h2 id="q5"><span class="num">5.</span>결제와 주문</h2>
+    <p>
+      Pro 라이선스는 기록 판매자인 <strong>Dodo Payments</strong>가 판매합니다. 구매할 때 입력한
+      정보는 확장프로그램이 아니라 Dodo Payments에 전달됩니다. Dodo Payments는 이름, 이메일 주소,
+      청구지 주소, 결제 정보, 필요한 세금 정보를 수집하고, 결제·인보이스·환불을 자체
+      개인정보처리방침에 따라 처리합니다.
+    </p>
+    <p>
+      저희는 Dodo Payments 대시보드에서 판매자가 통상 확인하는 주문 정보 — 결제한 이메일 주소, 주문
+      및 결제 ID, 상품, 금액, 통화, 국가, 발급된 라이선스 키 — 를 받습니다. 문의 응대, 키 재발송,
+      환불 처리에만 씁니다.
+    </p>
+    <ul>
+      <li>카드 번호 전체나 보안 코드는 보지도 저장하지도 않습니다.</li>
+      <li>이메일 주소를 마케팅에 쓰지 않습니다. 주문이나 이용자가 시작한 문의에 대해서만 연락합니다.</li>
+      <li>Dodo Payments 개인정보처리방침: <a href="https://dodopayments.com/privacy-policy" rel="noopener">dodopayments.com/privacy-policy</a></li>
+    </ul>
+
+    <h2 id="q6"><span class="num">6.</span>처리의 법적 근거</h2>
     <p>
       EU GDPR, 한국 개인정보 보호법 등 관련 법령이 법적 근거를 요구하는 경우, 저희는 사용자가
-      진단·계산을 요청한 때의 그 요청과, 기기에서 로컬로 동작하는 도구를 제공하는 정당한 이익에
-      근거합니다. 사용자에 대한 프로파일링이나 자동화된 의사결정을 하지 않습니다.
+      진단·계산·라이선스 확인을 요청한 때의 그 요청, 라이선스를 구매할 때의 계약, 그리고 기기에서
+      로컬로 동작하는 도구를 제공하는 정당한 이익에 근거합니다. 사용자에 대한 프로파일링이나
+      자동화된 의사결정을 하지 않습니다.
     </p>
 
-    <h2 id="ko-6"><span class="num">6.</span>제3자 서비스</h2>
-    <p>
-      확장프로그램이 이용하는 제3자 서비스는 배포를 담당하는 <strong>Google 크롬 웹 스토어</strong>
-      하나입니다. 스토어 리스팅과 설치는 Google이 Google의 개인정보처리방침에 따라 제공합니다.
-      확장프로그램 자체에는 다른 제3자 서비스, SDK, 결제사, 분석 업체가 없고, 어디로도 접속하지
-      않습니다.
-    </p>
-
-    <h2 id="ko-7"><span class="num">7.</span>보관 및 삭제</h2>
+    <h2 id="q7"><span class="num">7.</span>제3자 서비스</h2>
+    <p>확장프로그램이 이용하는 제3자 서비스는 다음 둘뿐입니다.</p>
     <ul>
-      <li><strong>진단을 위해 읽은 페이지 내용:</strong> 어디에도 보관하지 않습니다.</li>
-      <li><strong>설정:</strong> 사용자가 변경하거나 확장프로그램 데이터를 지우거나
-        확장프로그램을 제거할 때까지 브라우저 로컬 저장소에 남습니다.</li>
+      <li><strong>Google 크롬 웹 스토어</strong> — 배포를 담당합니다. 스토어 리스팅과 설치는 Google이
+        Google의 개인정보처리방침에 따라 제공합니다.</li>
+      <li><strong>Dodo Payments</strong> — Pro 라이선스 판매·청구와 3.4의 라이선스 확인을
+        담당합니다.</li>
     </ul>
     <p>
-      저희는 이 데이터를 어떤 서버에도 보관하지 않으므로, 저희 쪽에서 대신 삭제할 데이터가
-      없습니다. 확장프로그램을 제거하거나 Chrome에서 데이터를 지우면 저장된 값이 모두 삭제됩니다.
+      그 밖의 SDK, 분석 업체, 광고 네트워크, 데이터 브로커는 없으며 다른 서버와 통신하지 않습니다.
     </p>
 
-    <h2 id="ko-8"><span class="num">8.</span>안전성</h2>
+    <h2 id="q8"><span class="num">8.</span>보관 및 삭제</h2>
+    <ul>
+      <li><strong>진단을 위해 읽은 페이지 내용:</strong> 어디에도 보관하지 않습니다.</li>
+      <li><strong>설정, 라이선스 키와 확인 결과:</strong> 사용자가 변경하거나 확장프로그램 데이터를
+        지우거나 확장프로그램을 제거할 때까지 브라우저 로컬 저장소에 남습니다.</li>
+      <li><strong>주문 기록:</strong> Dodo Payments가 기록 판매자로서 자체 방침에 따라 보관하고,
+        저희는 한국 세법·회계 관련 법령이 요구하는 기간(거래 기록 5년) 동안 보관합니다.</li>
+      <li><strong>문의 메일:</strong> 대화가 끝난 뒤 12개월 안에 삭제합니다. 보관 의무가 있는 주문
+        기록의 일부인 경우는 예외입니다.</li>
+    </ul>
+    <p>
+      저희는 진단 데이터를 어떤 서버에도 보관하지 않으므로, 저희 쪽에서 대신 삭제할 데이터가
+      없습니다. 확장프로그램을 제거하거나 Chrome에서 데이터를 지우면 라이선스 키를 포함해 저장된
+      값이 모두 삭제됩니다.
+    </p>
+
+    <h2 id="q9"><span class="num">9.</span>안전성</h2>
     <p>
       확장프로그램이 보관하는 적은 양의 데이터는 사용자 기기의 Chrome 확장프로그램 로컬 저장소에
-      있으며, 브라우저 프로필과 기기 보안으로 보호됩니다. 저희가 사용자 데이터를 보유하지 않고
-      확장프로그램이 어디로도 전송하지 않으므로, 유출될 저희 서버 자체가 없습니다.
+      있으며, 브라우저 프로필과 기기 보안으로 보호됩니다. 라이선스 확인은 HTTPS로 오가고 키만
+      담습니다. 저희가 사용자 데이터베이스를 보유하지 않고 진단 내용이 어디로도 전송되지 않으므로,
+      유출될 저희 서버에 진단 데이터가 없습니다.
     </p>
 
-    <h2 id="ko-9"><span class="num">9.</span>아동</h2>
+    <h2 id="q10"><span class="num">10.</span>아동</h2>
     <p>
       이 확장프로그램은 이츠이 셀러를 위한 것이며 만 13세 미만(또는 거주 국가에서 요구하는 최소
       연령 미만) 아동을 대상으로 하지 않습니다. 저희는 아동의 데이터를 고의로 수집하지 않습니다.
     </p>
 
-    <h2 id="ko-10"><span class="num">10.</span>국외 이전</h2>
+    <h2 id="q11"><span class="num">11.</span>국외 이전</h2>
     <p>
-      저희는 데이터를 수신하지 않으므로 국외 이전을 하지 않습니다. 확장프로그램은 사용자 기기에서
-      동작하며 어떤 서버와도 통신하지 않습니다.
+      페이지 내용과 진단 결과는 어디로도 이전되지 않습니다. 라이선스 확인은 Dodo Payments로
+      전송되며, Dodo Payments는 자체 보호 조치에 따라 대한민국 밖 서버에서 처리합니다. 결제 화면에서
+      Dodo Payments에 제공한 결제·주문 정보도 같은 방식으로 이전됩니다.
     </p>
 
-    <h2 id="ko-11"><span class="num">11.</span>이용자의 선택과 권리</h2>
+    <h2 id="q12"><span class="num">12.</span>이용자의 선택과 권리</h2>
     <p>다음을 할 수 있습니다.</p>
     <ul>
       <li>확장프로그램 안에서 언어·통화·계산기 설정을 바꿀 수 있습니다.</li>
-      <li>Chrome 확장프로그램 설정에서 확장프로그램의 로컬 데이터를 지우거나 확장프로그램을
-        제거할 수 있습니다. 저장된 값이 모두 삭제됩니다.</li>
+      <li>Chrome 확장프로그램 설정에서 로컬 데이터를 지우거나 확장프로그램을 제거할 수 있습니다.
+        라이선스 키를 포함해 저장된 값이 모두 삭제됩니다.</li>
+      <li>저희가 보관하는 주문·문의 정보의 사본을 요청하거나, 정정을 요청하거나, 보관 의무가 없는
+        정보의 삭제를 요청할 수 있습니다.</li>
       <li>개인정보에 관한 문의·요청을
         <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a>으로 보낼 수
         있습니다.</li>
     </ul>
     <p>
-      거주 지역에 따라 열람·정정·삭제·처리 제한·반대 권리가 있을 수 있습니다. 저희는 데이터를
-      보유하지 않으므로, 로컬 데이터를 삭제하는 브라우저 기능을 안내해 드립니다.
+      거주 지역에 따라 열람·정정·삭제·처리 제한·이동·반대 권리가 있을 수 있고, 개인정보 보호
+      감독기관(한국은 개인정보보호위원회)에 진정할 수 있습니다. 저희는 진단 데이터를 보유하지
+      않으므로, 로컬 데이터를 삭제하는 브라우저 기능을 안내해 드립니다.
     </p>
 
-    <h2 id="ko-12"><span class="num">12.</span>방침 변경</h2>
+    <h2 id="q13"><span class="num">13.</span>방침 변경</h2>
     <p>
-      확장프로그램이 바뀌면 이 방침을 갱신할 수 있습니다. 새 버전을 이 주소에 게시하고 위의
-      "최종 갱신일"을 바꿉니다. 중요한 변경은 시행 전에 스토어 리스팅과, 필요한 경우
-      확장프로그램 안에서 알립니다.
+      확장프로그램이 바뀌면 이 방침을 갱신할 수 있습니다. 새 버전을 이 주소에 게시하고 “최종
+      갱신”을 바꿉니다. 중요한 변경은 시행 전에 스토어 리스팅과, 필요한 경우 확장프로그램 안에서
+      알립니다.
     </p>
     <p>
-      이미 계획된 변경이 하나 있으며, 이 문서가 설명하는 버전에는 포함되지 않습니다. 향후 업데이트에서
-      선택형 유료 요금제가 추가될 수 있습니다. 그렇게 되는 경우에 한해, 사용자가 입력한 라이선스
-      키가 유효한지 확인하기 위해서만 그 키를 HTTPS로 결제사에 전송합니다. 페이지 내용, 진단 결과,
-      그 밖의 개인정보는 포함하지 않습니다. 그런 버전을 게시하기 전에 이 방침을 먼저 갱신하고
-      "최종 갱신일"을 바꿉니다.
+      이전 방침에서 예고했던 변경이 이번 버전에 이미 반영되었습니다. Pro판(0.2.0)에서는 라이선스
+      키를 유효한지 확인하기 위해 HTTPS로 Dodo Payments에 전송하며, 내용은 3.4와 같습니다. 현재
+      크롬 웹 스토어에 올라가 있는 0.1.0은 네트워크 요청을 하지 않습니다.
     </p>
 
-    <h2 id="ko-13"><span class="num">13.</span>연락처</h2>
+    <h2 id="q14"><span class="num">14.</span>연락처</h2>
     <p>
       이메일: <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a><br>
-      개발자: 지성욱 · CapoStudioGoods · GitHub
-      <a href="https://github.com/capo7200" rel="noopener">@capo7200</a>
+      게시자: Sunguk Ji · CapoStudioGoods · 대한민국
     </p>
 
-    <h2 id="ko-14"><span class="num">14.</span>상표</h2>
+    <h2 id="q15"><span class="num">15.</span>상표</h2>
     <p>
-      Listing Doctor for Etsy는 독립 도구입니다. Etsy, Inc.와 제휴·보증·후원 관계가 없습니다.
-      "Etsy"는 Etsy, Inc.의 상표입니다. 이 확장프로그램은 Google 제품이 아니며 Chrome은
-      Google LLC의 상표입니다.
+      Listing Doctor for Etsy™는 독립 도구입니다. Etsy, Inc.와 제휴·보증·후원 관계가 없습니다.
+      “Listing Doctor for Etsy™”라는 이름은 이 확장프로그램이 이츠이 리스팅과 함께 동작함을
+      나타내기 위해서만 사용했습니다. “Etsy”는 Etsy, Inc.의 상표입니다. 이 확장프로그램은
+      Google 제품이 아니며 Chrome은 Google LLC의 상표입니다.
     </p>
 
     <a class="top" href="#top">↑ 맨 위로</a>
   </article>
+
+</div>
+
 </main>
 
-<footer>
+<footer class="site">
   <div class="wrap">
-    <p><strong>Listing Doctor for Etsy</strong> — Privacy Policy · Version 0.1.0 (free) · Effective and last updated December 16, 2026</p>
-    <p>Contact: <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a> · Developer: 지성욱 (Jiseong Uk), CapoStudioGoods</p>
-    <p>This page is the privacy policy linked from the extension's Chrome Web Store listing.</p>
+    <p>
+      <strong>Listing Doctor for Etsy™</strong> ·
+      <span class="en">Privacy Policy · Versions 0.1.0 and 0.2.0 · Last updated 18 December 2026</span>
+      <span class="ko">개인정보처리방침 · 0.1.0 및 0.2.0 · 2026년 12월 18일 최종 갱신</span>
+    </p>
+    <p>
+      <span class="en">Published by Sunguk Ji, trading as CapoStudioGoods (Republic of Korea). Pro payments are handled by Dodo Payments as merchant of record.</span>
+      <span class="ko">게시자 Sunguk Ji(상호 CapoStudioGoods, 대한민국). Pro 결제는 기록 판매자인 Dodo Payments가 처리합니다.</span>
+    </p>
+    <nav aria-label="Footer">
+      <a href="index.html"><span class="en">Product &amp; pricing</span><span class="ko">제품·가격</span></a>
+      <a href="terms.html"><span class="en">Terms of Service</span><span class="ko">이용약관</span></a>
+      <a href="refund.html"><span class="en">Refund &amp; Cancellation Policy</span><span class="ko">환불·취소 정책</span></a>
+      <a href="privacy-policy.html"><span class="en">Privacy Policy</span><span class="ko">개인정보처리방침</span></a>
+      <a href="mailto:capostudio.biz@gmail.com"><span class="en">Contact</span><span class="ko">문의</span></a>
+    </nav>
+    <p>
+      <span class="en">This page is the privacy policy linked from the extension's Chrome Web Store listing.</span>
+      <span class="ko">이 페이지는 크롬 웹 스토어 리스팅에 연결되는 개인정보처리방침입니다.</span>
+    </p>
   </div>
 </footer>
 
 <script>
 (function () {
   'use strict';
-  var docs = { en: document.getElementById('doc-en'), ko: document.getElementById('doc-ko') };
-  var extras = {
-    en: [document.getElementById('lede-en'), document.getElementById('notice-en')],
-    ko: [document.getElementById('lede-ko'), document.getElementById('notice-ko')]
-  };
+  var root = document.documentElement;
   var buttons = document.querySelectorAll('.switch button');
-
+  var titles = {
+    en: 'Privacy Policy — Listing Doctor for Etsy™',
+    ko: '개인정보처리방침 — Listing Doctor for Etsy™'
+  };
   function show(lang) {
-    if (!docs[lang]) lang = 'en';
-    Object.keys(docs).forEach(function (key) {
-      var on = key === lang;
-      docs[key].hidden = !on;
-      extras[key].forEach(function (el) { if (el) el.hidden = !on; });
-    });
+    if (lang !== 'ko') lang = 'en';
+    root.setAttribute('data-lang', lang);
+    root.lang = lang;
+    document.title = titles[lang];
     Array.prototype.forEach.call(buttons, function (b) {
-      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
     });
-    document.documentElement.lang = lang;
-    document.title = lang === 'ko'
-      ? '개인정보처리방침 — Listing Doctor for Etsy'
-      : 'Privacy Policy — Listing Doctor for Etsy';
-    if (history.replaceState) {
-      history.replaceState(null, '', lang === 'ko' ? '#ko' : '#en');
-    }
+    try { history.replaceState(null, '', lang === 'ko' ? '#ko' : '#en'); } catch (e) {}
   }
-
   Array.prototype.forEach.call(buttons, function (b) {
-    b.addEventListener('click', function () { show(b.dataset.lang); });
+    b.addEventListener('click', function () { show(b.getAttribute('data-lang')); });
   });
-
-  // Arrive in Korean when the link says #ko (or the browser prefers Korean).
-  var hash = location.hash.replace('#', '');
-  var initial = (hash === 'ko' || hash.indexOf('ko-') === 0) ? 'ko'
-    : (hash === 'en' || hash.indexOf('en-') === 0) ? 'en'
+  var hash = (location.hash || '').replace('#', '').toLowerCase();
+  var initial = (hash === 'ko' || hash.indexOf('ko-') === 0 || /-ko$/.test(hash)) ? 'ko'
+    : (hash === 'en' || hash.indexOf('en-') === 0 || /-en$/.test(hash)) ? 'en'
     : ((navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
   show(initial);
   if (hash && hash !== 'en' && hash !== 'ko') {
     var target = document.getElementById(hash);
     if (target) target.scrollIntoView();
   }
-
-  // In-page links inside the hidden article must switch language too.
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
-    if (!a) return;
-    var id = a.getAttribute('href').slice(1);
-    if (id.indexOf('ko-') === 0) show('ko');
-    else if (id.indexOf('en-') === 0) show('en');
-  });
 })();
 </script>
 </body>

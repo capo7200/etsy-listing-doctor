@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Service — Listing Doctor for Etsy™</title>
+<meta name="description" content="Terms of Service for the Listing Doctor for Etsy™ Chrome extension: the licence you receive, the free and Pro editions, payment through Dodo Payments, and the limits of our liability.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://capo7200.github.io/etsy-listing-doctor/terms.html">
+<link rel="icon" href="icon48.png" type="image/png">
+<style>
+  :root{
+    --ink:#15181c; --muted:#5b6570; --line:#e3e7ec; --bg:#ffffff;
+    --panel:#f6f8fa; --accent:#0f766e; --accent-ink:#0b5b55; --accent-bg:#eaf6f4;
+    --warn:#8a5a00; --warn-bg:#fff7e6; --warn-line:#f0d9a8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#e8ecf1; --muted:#a3adb9; --line:#2a3038; --bg:#12161b;
+      --panel:#181d24; --accent:#4fd1c5; --accent-ink:#7ee0d6; --accent-bg:#132724;
+      --warn:#f0c674; --warn-bg:#241f14; --warn-line:#4a3d1d;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",
+      "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    word-break:keep-all;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent-ink)}
+  html[data-lang="en"] .ko, html[data-lang="ko"] .en{display:none !important}
+
+  header.site{border-bottom:1px solid var(--line);background:var(--panel)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand img{width:28px;height:28px;border-radius:7px;display:block}
+  .brand b{font-size:.98rem;letter-spacing:-.01em}
+  nav.links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
+  nav.links a{color:var(--muted);text-decoration:none;padding:3px 0;border-bottom:2px solid transparent}
+  nav.links a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+  nav.links a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+  .switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+  .switch button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;padding:6px 13px;cursor:pointer}
+  .switch button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+
+  .page-head{padding:34px 0 4px}
+  .page-head h1{font-size:1.6rem;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
+  p.meta{margin:0;color:var(--muted);font-size:.88rem}
+  p.meta span+span::before{content:"·";margin:0 .5em}
+
+  nav.toc{margin:26px 0 10px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  nav.toc h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+  nav.toc ol{margin:0;padding-left:1.3em;columns:2;column-gap:26px;font-size:.92rem}
+  nav.toc li{margin:2px 0;break-inside:avoid}
+  nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+  nav.toc a:hover{border-bottom-color:var(--accent)}
+
+  article{padding-bottom:20px}
+  article h2{font-size:1.04rem;margin:32px 0 8px;letter-spacing:-.01em}
+  article h2 .num{display:inline-block;min-width:1.7em;color:var(--accent);font-variant-numeric:tabular-nums}
+  article h3{font-size:.94rem;margin:18px 0 5px}
+  p,ul,ol{margin:0 0 12px}
+  ul,ol{padding-left:1.25em}
+  li{margin:4px 0}
+  .callout{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);
+    border-radius:8px;padding:12px 16px;margin:16px 0;font-size:.93rem}
+  .callout p{margin:0 0 8px}
+  .callout p:last-child{margin:0}
+  .callout.warn{border-left-color:var(--warn-line);background:var(--warn-bg);color:var(--warn)}
+  .kv{border:1px solid var(--line);border-radius:10px;padding:2px 16px;margin:14px 0}
+  .kv dl{display:grid;grid-template-columns:11em 1fr;gap:6px 14px;margin:14px 0}
+  .kv dt{color:var(--muted);font-size:.88rem}
+  .kv dd{margin:0;font-size:.93rem}
+  code{font:.9em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  .top{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--muted);text-decoration:none}
+  .top:hover{color:var(--accent)}
+
+  footer.site{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 40px;color:var(--muted);
+    font-size:.86rem;margin-top:44px}
+  footer.site p{margin:0 0 6px}
+  footer.site nav{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 10px;font-size:.86rem}
+  footer.site a{color:var(--accent-ink)}
+
+  @media (max-width:600px){
+    nav.toc ol{columns:1}
+    .kv dl{grid-template-columns:1fr;gap:2px 0}
+    .kv dt{margin-top:8px}
+    .page-head h1{font-size:1.3rem}
+    nav.links{order:3;width:100%;gap:14px;font-size:.86rem}
+  }
+  @media print{
+    .switch{display:none}
+    body{background:#fff;color:#000;font-size:11pt}
+    header.site,footer.site{background:#fff}
+    article h2{page-break-after:avoid}
+    a{color:#000;text-decoration:underline}
+  }
+</style>
+</head>
+<body>
+
+<header class="site" id="top">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html">
+      <img src="icon48.png" alt="" width="28" height="28">
+      <b>Listing Doctor for Etsy™</b>
+    </a>
+    <nav class="links" aria-label="Site">
+      <a href="index.html"><span class="en">Product</span><span class="ko">제품</span></a>
+      <a href="terms.html" aria-current="page"><span class="en">Terms</span><span class="ko">이용약관</span></a>
+      <a href="refund.html"><span class="en">Refunds</span><span class="ko">환불</span></a>
+      <a href="privacy-policy.html"><span class="en">Privacy</span><span class="ko">개인정보</span></a>
+    </nav>
+    <div class="switch" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="en" lang="en">
+
+  <div class="page-head">
+    <h1>Terms of Service</h1>
+    <p class="meta">
+      <span>Listing Doctor for Etsy™</span>
+      <span>Effective 18 December 2026</span>
+      <span>Last updated 18 December 2026</span>
+    </p>
+  </div>
+
+  <div class="callout">
+    <p>
+      <strong>In short:</strong> you get a personal licence to use the extension. The free edition costs
+      nothing; the Pro edition is $9.99 per month or $39 once, paid through Dodo Payments. The
+      extension works on the Etsy listing page you open and sends nothing except, in the Pro edition,
+      your licence key. You can ask for a refund within 14 days. Nothing here takes away rights your
+      own consumer law gives you.
+    </p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#t1">Who we are</a></li>
+      <li><a href="#t2">The product</a></li>
+      <li><a href="#t3">Your licence</a></li>
+      <li><a href="#t4">Free and Pro editions</a></li>
+      <li><a href="#t5">Payment</a></li>
+      <li><a href="#t6">Delivery and activation</a></li>
+      <li><a href="#t7">Subscriptions and cancellation</a></li>
+      <li><a href="#t8">Refunds</a></li>
+      <li><a href="#t9">Acceptable use</a></li>
+      <li><a href="#t10">Third-party services and trademarks</a></li>
+      <li><a href="#t11">Intellectual property</a></li>
+      <li><a href="#t12">Availability, changes and updates</a></li>
+      <li><a href="#t13">Warranty and liability</a></li>
+      <li><a href="#t14">Your statutory rights</a></li>
+      <li><a href="#t15">Governing law</a></li>
+      <li><a href="#t16">Changes to these terms</a></li>
+      <li><a href="#t17">Contact</a></li>
+    </ol>
+  </nav>
+
+  <article>
+
+    <h2 id="t1"><span class="num">1.</span>Who we are</h2>
+    <p>
+      These Terms of Service (“terms”) are an agreement between you and <strong>Sunguk Ji</strong>,
+      trading as <strong>CapoStudioGoods</strong>, an independent seller based in the Republic of Korea
+      (“we”, “us”). They cover the Listing Doctor for Etsy™ Chrome extension, this website, and any
+      licence key you buy for the Pro edition.
+    </p>
+    <p>
+      By installing the extension or buying a licence you accept these terms. If you do not accept
+      them, do not install or buy the extension.
+    </p>
+
+    <h2 id="t2"><span class="num">2.</span>The product</h2>
+    <p>Listing Doctor for Etsy™ is a Chrome extension for people who sell on Etsy. It has two parts:</p>
+    <ul>
+      <li><strong>The listing audit</strong> reads the Etsy listing page you are viewing, in your own
+        browser, and scores it using the values that page already displays.</li>
+      <li><strong>The fee calculator</strong> works out your net profit, margin and break-even price
+        from figures you type in, using Etsy's published fee schedule shown inside the app with the
+        date it was checked.</li>
+    </ul>
+    <p>What the extension does not do:</p>
+    <ul>
+      <li>It does not connect to Etsy's API, your Etsy shop or your Etsy account.</li>
+      <li>It does not read search results, shop pages or any page other than the listing page you
+        have open and ask it to audit.</li>
+      <li>It does not automate anything on Etsy: no clicks, no messages, no listing changes, no bulk
+        collection.</li>
+      <li>It does not estimate your views or sales, and it does not create data about your shop.</li>
+    </ul>
+
+    <h2 id="t3"><span class="num">3.</span>Your licence</h2>
+    <p>
+      We grant you a personal, non-exclusive, non-transferable, revocable licence to install and use
+      the extension for your own selling activity or your own business.
+    </p>
+    <ul>
+      <li>The licence is for <strong>you</strong>. It can be used on the computers where you use
+        Chrome; we do not currently limit how many of your own devices you use it on.</li>
+      <li>You may not sell, sublicense, rent, share or publish your licence key, or include the
+        extension in another product or service you offer.</li>
+      <li>You may not remove or bypass the licence check, or use a key that was not issued to you.</li>
+    </ul>
+
+    <h2 id="t4"><span class="num">4.</span>Free and Pro editions</h2>
+    <div class="kv">
+      <dl>
+        <dt>Free</dt>
+        <dd>$0. The listing audit and the fee calculator are both free and unlimited, with no daily
+          limit. No account and no payment are needed.</dd>
+        <dt>Pro — monthly</dt>
+        <dd>$9.99 per month, billed every month until you cancel.</dd>
+        <dt>Pro — one-time</dt>
+        <dd>$39 once, for a lifetime licence with no renewals.</dd>
+      </dl>
+    </div>
+    <p>
+      Pro adds the Pro tools as they are released, at no extra charge for an active licence. It does
+      not remove or limit anything in the free edition: the listing audit and the fee calculator stay
+      free and unlimited for everyone. Pro tools listed on the product page as “in development” are
+      not available yet; they are included in your purchase when they ship.
+    </p>
+    <p>
+      We may change what the free edition includes, or what a Pro plan includes, in a future version.
+      If we make a change that materially reduces what you paid for, we will say so in the extension's
+      store listing and on this website before the version is published, and you may ask for a refund
+      under section 8.
+    </p>
+
+    <h2 id="t5"><span class="num">5.</span>Payment</h2>
+    <p>
+      Payments for the Pro edition are handled by <strong>Dodo Payments</strong> as the merchant of
+      record. Dodo Payments processes the payment, issues your receipt and invoice, calculates and
+      collects any sales tax, VAT or GST that applies, and handles refunds.
+    </p>
+    <ul>
+      <li>Prices are in <strong>US dollars</strong>. The amount charged, including any tax, is shown
+        at checkout before you pay.</li>
+      <li>Your card or bank statement shows a charge from <strong>Dodo Payments</strong>, not from
+        us. Keep the receipt email — it contains your order details and your licence key.</li>
+      <li>Dodo Payments' own terms and privacy policy apply to the payment itself.</li>
+      <li>We never see or store your card details.</li>
+    </ul>
+
+    <h2 id="t6"><span class="num">6.</span>Delivery and activation</h2>
+    <p>
+      The extension is a digital product. <strong>Nothing is shipped and there is no shipping
+      fee.</strong>
+    </p>
+    <ul>
+      <li><strong>Free edition:</strong> install it from the Chrome Web Store and it works
+        immediately.</li>
+      <li><strong>Pro edition:</strong> as soon as the payment succeeds, Dodo Payments emails your
+        licence key and receipt. Enter the key on the extension's licence tab to activate Pro. This
+        normally takes under a minute.</li>
+      <li>If your key does not arrive, write to
+        <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a> from the address you
+        paid with, and we will resend it or help you retrieve it from the Dodo Payments customer
+        portal.</li>
+    </ul>
+
+    <h2 id="t7"><span class="num">7.</span>Subscriptions and cancellation</h2>
+    <ul>
+      <li>The Pro monthly plan renews automatically every month until you cancel. We do not send a
+        reminder before each renewal.</li>
+      <li>You can cancel at any time in the Dodo Payments customer portal (the link is in your receipt
+        email), or by emailing us. You can cancel so that it takes effect at the end of the period you
+        have paid for, or immediately.</li>
+      <li>If you cancel at the end of the period, Pro stays active until that date and then stops. No
+        further charges are made.</li>
+      <li>Cancelling stops future billing. It is not a refund of a period you have already used —
+        for that, see section 8.</li>
+      <li>The one-time plan has no renewals and nothing to cancel.</li>
+    </ul>
+
+    <h2 id="t8"><span class="num">8.</span>Refunds</h2>
+    <p>
+      You may ask for a refund within <strong>14 days</strong> of purchase, for any reason. Refunds are
+      issued through Dodo Payments to the payment method you used. Full details, including how to ask
+      and how long it takes, are in our
+      <a href="refund.html">Refund &amp; Cancellation Policy</a>, which forms part of these terms.
+    </p>
+
+    <h2 id="t9"><span class="num">9.</span>Acceptable use</h2>
+    <p>You agree not to:</p>
+    <ul>
+      <li>use the extension to break Etsy's terms of service, or to scrape, bulk-collect or resell
+        Etsy data;</li>
+      <li>copy, decompile, reverse-engineer or modify the extension, except where the law expressly
+        allows it;</li>
+      <li>redistribute the extension, or pass off its audit results as another product's output;</li>
+      <li>use the extension in a way that damages or overloads Etsy or any other service;</li>
+      <li>share your licence key publicly or use a key you did not buy.</li>
+    </ul>
+    <p>
+      We may end your licence if you seriously break these rules, after telling you what the problem is
+      and giving you a chance to fix it, except where the breach is unlawful or puts others at risk.
+    </p>
+
+    <h2 id="t10"><span class="num">10.</span>Third-party services and trademarks</h2>
+    <p>
+      The extension is distributed through the <strong>Google Chrome Web Store</strong>, which is
+      operated by Google under its own terms. Pro payments and licence keys are provided by
+      <strong>Dodo Payments</strong>. Those are the only third-party services involved.
+    </p>
+    <p>
+      Listing Doctor for Etsy™ is an independent tool. It is not affiliated with, endorsed by or
+      sponsored by Etsy, Inc. The name is used only to indicate that the extension works with Etsy
+      listings. “Etsy” is a trademark of Etsy, Inc. The extension is not a Google product; Chrome is a
+      trademark of Google LLC. Fee figures come from Etsy's published fee pages, with the date they
+      were checked shown in the app, and Etsy may change them at any time.
+    </p>
+
+    <h2 id="t11"><span class="num">11.</span>Intellectual property</h2>
+    <p>
+      The extension, its code, design and text remain our property and the property of our licensors.
+      These terms give you a licence to use it, not ownership of it. You keep all rights to your own
+      listing content and to the figures you enter in the calculator.
+    </p>
+
+    <h2 id="t12"><span class="num">12.</span>Availability, changes and updates</h2>
+    <ul>
+      <li>We may publish updates that fix problems, change how a feature works, or add or remove
+        features. Updates are installed through the Chrome Web Store.</li>
+      <li>Etsy changes its pages and fees from time to time. When a value cannot be read, the audit
+        tells you it could not be read instead of guessing. The fee table shows the date it was last
+        checked.</li>
+      <li>We aim to keep the extension working, but we do not promise uninterrupted or error-free
+        operation, and we may stop supporting a version that a browser no longer allows.</li>
+      <li>If we discontinue the extension entirely, one-time licences keep working with the last
+        published version, and monthly subscribers are not charged again.</li>
+    </ul>
+
+    <h2 id="t13"><span class="num">13.</span>Warranty and liability</h2>
+    <p>
+      We warrant that the extension will do, in substance, what the product page describes. Beyond
+      that, the extension is provided <strong>“as is”</strong>. Audit scores and fee calculations are
+      decision support for a seller; they are not financial, tax or legal advice, and you remain
+      responsible for your own pricing and for what you publish on Etsy.
+    </p>
+    <p>
+      To the extent the law allows, we are not liable for lost profit, lost sales, lost data or
+      indirect or consequential loss, and our total liability for any claim relating to the extension
+      is limited to the amount you paid us in the twelve months before the claim (or to zero, for the
+      free edition). Nothing in these terms limits liability that cannot be limited by law, including
+      liability for fraud or for death or personal injury caused by negligence.
+    </p>
+
+    <h2 id="t14"><span class="num">14.</span>Your statutory rights</h2>
+    <p>
+      Nothing in these terms takes away rights that your own country's consumer law gives you. If you
+      are a consumer in the European Union or the United Kingdom, you normally have 14 days to
+      withdraw from a distance contract. Because the licence is supplied immediately, you ask us at
+      checkout to begin supply at once and acknowledge that the withdrawal right ends when the licence
+      key is delivered — but our own <a href="refund.html">14-day refund policy</a> still applies on
+      top of that, so you can ask for your money back within 14 days either way.
+    </p>
+    <p>
+      Korean consumers keep the rights given by the Act on Consumer Protection in Electronic Commerce,
+      including the right to withdraw within the period that law sets.
+    </p>
+
+    <h2 id="t15"><span class="num">15.</span>Governing law</h2>
+    <p>
+      These terms are governed by the laws of the Republic of Korea, and the courts of the Republic of
+      Korea have jurisdiction. If you are a consumer, this does not deprive you of the protection of
+      the mandatory rules of the country where you live, or of your right to bring a case there. Before
+      going to court, please write to us — most problems are solved by an email.
+    </p>
+
+    <h2 id="t16"><span class="num">16.</span>Changes to these terms</h2>
+    <p>
+      We may update these terms when the product or the law changes. The new version is published at
+      this address with a new “Last updated” date. Changes apply from the date they are published; a
+      change does not reduce rights you already acquired under a licence you have paid for without
+      telling you first.
+    </p>
+
+    <h2 id="t17"><span class="num">17.</span>Contact</h2>
+    <p>
+      Sunguk Ji, trading as CapoStudioGoods · Republic of Korea<br>
+      Email: <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a>
+    </p>
+
+    <a class="top" href="#top">↑ Back to top</a>
+  </article>
+
+</div>
+
+<!-- ==================== 한국어 ==================== -->
+<div class="ko" lang="ko">
+
+  <div class="page-head">
+    <h1>이용약관</h1>
+    <p class="meta">
+      <span>Listing Doctor for Etsy™</span>
+      <span>시행일 2026년 12월 18일</span>
+      <span>최종 갱신 2026년 12월 18일</span>
+    </p>
+  </div>
+
+  <div class="callout">
+    <p>
+      <strong>요약:</strong> 확장프로그램을 쓸 수 있는 개인 라이선스를 드립니다. 무료판은 돈이 들지
+      않고, Pro판은 월 $9.99 또는 평생 $39이며 Dodo Payments로 결제합니다. 확장프로그램은 열어 둔
+      이츠이 리스팅 페이지만 읽고, Pro판에서 라이선스 키를 확인하는 것 외에는 밖으로 아무것도 보내지
+      않습니다. 14일 안에는 환불을 요청할 수 있습니다. 이 약관은 거주 국가 소비자법이 주는 권리를
+      빼앗지 않습니다.
+    </p>
+  </div>
+
+  <nav class="toc" aria-label="목차">
+    <h2>목차</h2>
+    <ol>
+      <li><a href="#k1">사업자</a></li>
+      <li><a href="#k2">제품</a></li>
+      <li><a href="#k3">라이선스</a></li>
+      <li><a href="#k4">무료판과 Pro판</a></li>
+      <li><a href="#k5">결제</a></li>
+      <li><a href="#k6">제공과 활성화</a></li>
+      <li><a href="#k7">구독과 취소</a></li>
+      <li><a href="#k8">환불</a></li>
+      <li><a href="#k9">이용 규칙</a></li>
+      <li><a href="#k10">제3자 서비스와 상표</a></li>
+      <li><a href="#k11">지식재산</a></li>
+      <li><a href="#k12">제공 중단·변경·업데이트</a></li>
+      <li><a href="#k13">보증과 책임</a></li>
+      <li><a href="#k14">법정 권리</a></li>
+      <li><a href="#k15">준거법</a></li>
+      <li><a href="#k16">약관 변경</a></li>
+      <li><a href="#k17">연락처</a></li>
+    </ol>
+  </nav>
+
+  <article>
+
+    <h2 id="k1"><span class="num">1.</span>사업자</h2>
+    <p>
+      이 약관은 대한민국에서 활동하는 개인 판매자 <strong>Sunguk Ji</strong>(상호
+      <strong>CapoStudioGoods</strong>, 이하 “저희”)와 이용자 사이의 계약입니다. 대상은
+      Listing Doctor for Etsy™ 크롬 확장프로그램, 이 웹사이트, 그리고 Pro판 라이선스 키입니다.
+    </p>
+    <p>
+      확장프로그램을 설치하거나 라이선스를 구매하면 이 약관에 동의한 것으로 봅니다. 동의하지
+      않으시면 설치하거나 구매하지 마세요.
+    </p>
+
+    <h2 id="k2"><span class="num">2.</span>제품</h2>
+    <p>Listing Doctor for Etsy™는 이츠이 셀러를 위한 크롬 확장프로그램이며 두 부분으로 되어 있습니다.</p>
+    <ul>
+      <li><strong>리스팅 진단</strong> — 보고 있는 이츠이 리스팅 페이지를 사용자 브라우저 안에서
+        읽고, 페이지에 이미 표시된 값으로 점수를 냅니다.</li>
+      <li><strong>실수령액 계산기</strong> — 입력한 값으로 순수익·마진·손익분기 판매가를 계산합니다.
+        이츠이 공식 수수료를 쓰며, 화면에 확인 날짜를 함께 표시합니다.</li>
+    </ul>
+    <p>하지 않는 일은 다음과 같습니다.</p>
+    <ul>
+      <li>이츠이 API, 이츠이 샵, 이츠이 계정에 연결하지 않습니다.</li>
+      <li>검색 결과·샵 페이지 등 진단을 요청한 리스팅 페이지 외의 페이지는 읽지 않습니다.</li>
+      <li>이츠이에서 클릭·메시지·리스팅 변경·대량 수집 같은 동작을 자동화하지 않습니다.</li>
+      <li>조회수나 매출을 추정하지 않고, 샵에 대한 데이터를 만들지 않습니다.</li>
+    </ul>
+
+    <h2 id="k3"><span class="num">3.</span>라이선스</h2>
+    <p>
+      저희는 이용자에게 확장프로그램을 설치하고 자신의 판매 활동 또는 사업에 사용할 수 있는 개인적,
+      비독점적, 양도 불가, 철회 가능한 라이선스를 부여합니다.
+    </p>
+    <ul>
+      <li>라이선스는 <strong>이용자 본인</strong>의 것입니다. Chrome을 쓰는 본인 컴퓨터에서 사용할
+        수 있으며, 현재 본인 기기 수를 제한하지 않습니다.</li>
+      <li>라이선스 키를 판매·재판매·대여·공유·공개하거나, 확장프로그램을 다른 제품·서비스에 넣어
+        제공할 수 없습니다.</li>
+      <li>라이선스 확인을 제거·우회하거나, 발급받지 않은 키를 사용할 수 없습니다.</li>
+    </ul>
+
+    <h2 id="k4"><span class="num">4.</span>무료판과 Pro판</h2>
+    <div class="kv">
+      <dl>
+        <dt>무료</dt>
+        <dd>$0. 리스팅 진단과 실수령액 계산기 모두 무료·무제한이며 횟수 제한이 없습니다.
+          계정도 결제도 필요 없습니다.</dd>
+        <dt>Pro — 월간</dt>
+        <dd>월 $9.99. 취소할 때까지 매달 청구됩니다.</dd>
+        <dt>Pro — 평생</dt>
+        <dd>$39를 한 번 결제. 갱신이 없는 평생 라이선스입니다.</dd>
+      </dl>
+    </div>
+    <p>
+      Pro는 Pro 도구가 나오는 대로 추가 결제 없이 포함합니다. 무료판의 기능을 빼앗는 요금제가
+      아니며, 리스팅 진단과 실수령액 계산기는 누구나 계속 무료·무제한입니다. 제품 페이지에 “개발
+      중”으로 표시된 Pro 도구는 아직 없으며, 출시되면 구매한 라이선스에 포함됩니다.
+    </p>
+    <p>
+      무료판이나 Pro 요금제의 내용을 이후 버전에서 바꿀 수 있습니다. 결제한 내용이 실질적으로
+      줄어드는 변경이라면, 그 버전을 게시하기 전에 스토어 리스팅과 이 웹사이트에서 알리고,
+      8조에 따라 환불을 요청할 수 있습니다.
+    </p>
+
+    <h2 id="k5"><span class="num">5.</span>결제</h2>
+    <p>
+      Pro판 결제는 기록 판매자(merchant of record)인 <strong>Dodo Payments</strong>가 처리합니다.
+      Dodo Payments가 결제, 영수증·인보이스 발행, 부가세(VAT·GST 등) 계산과 징수, 환불을 맡습니다.
+    </p>
+    <ul>
+      <li>가격은 <strong>미국 달러</strong> 기준입니다. 세금을 포함한 실제 청구 금액은 결제 화면에서
+        미리 표시됩니다.</li>
+      <li>카드·계좌 명세서에는 저희가 아니라 <strong>Dodo Payments</strong> 이름으로 청구가
+        표시됩니다. 영수증 메일을 보관해 주세요. 주문 정보와 라이선스 키가 들어 있습니다.</li>
+      <li>결제 자체에는 Dodo Payments의 약관과 개인정보처리방침이 적용됩니다.</li>
+      <li>저희는 카드 정보를 보거나 저장하지 않습니다.</li>
+    </ul>
+
+    <h2 id="k6"><span class="num">6.</span>제공과 활성화</h2>
+    <p>
+      확장프로그램은 디지털 제품입니다. <strong>배송되는 실물이 없고 배송비도 없습니다.</strong>
+    </p>
+    <ul>
+      <li><strong>무료판:</strong> 크롬 웹 스토어에서 설치하면 바로 동작합니다.</li>
+      <li><strong>Pro판:</strong> 결제가 성사되는 즉시 Dodo Payments가 라이선스 키와 영수증을
+        이메일로 보냅니다. 확장프로그램의 라이선스 탭에 키를 넣으면 Pro가 열립니다. 보통 1분
+        이내입니다.</li>
+      <li>키를 받지 못했다면 결제한 주소에서
+        <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a> 으로 알려 주세요.
+        다시 보내 드리거나 Dodo Payments 고객 포털에서 확인하도록 도와드립니다.</li>
+    </ul>
+
+    <h2 id="k7"><span class="num">7.</span>구독과 취소</h2>
+    <ul>
+      <li>Pro 월간 요금제는 취소할 때까지 매달 자동으로 갱신됩니다. 갱신 전에 따로 안내 메일을
+        보내지 않습니다.</li>
+      <li>Dodo Payments 고객 포털(영수증 메일에 링크가 있습니다)에서 언제든지 취소할 수 있고,
+        이메일로 요청하셔도 됩니다. 결제한 기간이 끝날 때 취소하거나 즉시 취소할 수 있습니다.</li>
+      <li>기간 만료 시 취소를 선택하면 그 날짜까지 Pro가 유지되고 이후 결제가 없습니다.</li>
+      <li>취소는 이후 청구를 막는 것이며, 이미 사용한 기간의 환불은 아닙니다. 그 경우는 8조를
+        보세요.</li>
+      <li>평생 요금제는 갱신이 없고 취소할 것도 없습니다.</li>
+    </ul>
+
+    <h2 id="k8"><span class="num">8.</span>환불</h2>
+    <p>
+      구매일로부터 <strong>14일</strong> 안에는 이유를 묻지 않고 환불을 요청할 수 있습니다. 환불은
+      Dodo Payments를 통해 결제한 수단으로 돌려드립니다. 요청 방법과 소요 기간은
+      <a href="refund.html">환불·취소 정책</a>에 있으며, 그 문서도 이 약관의 일부입니다.
+    </p>
+
+    <h2 id="k9"><span class="num">9.</span>이용 규칙</h2>
+    <p>다음 행위를 하지 않기로 합니다.</p>
+    <ul>
+      <li>이츠이 이용약관을 어기거나, 이츠이 데이터를 수집·대량 추출·재판매하는 데 사용하는 행위</li>
+      <li>법이 명시적으로 허용하는 경우를 제외한 복제·역설계·개조</li>
+      <li>확장프로그램 재배포, 또는 진단 결과를 다른 제품의 결과인 것처럼 내놓는 행위</li>
+      <li>이츠이나 다른 서비스에 손해를 주거나 과부하를 일으키는 사용</li>
+      <li>라이선스 키를 공개적으로 공유하거나, 구매하지 않은 키를 사용하는 행위</li>
+    </ul>
+    <p>
+      이 규칙을 중대하게 어기면 라이선스를 종료할 수 있습니다. 다만 무엇이 문제인지 알리고 고칠
+      기회를 드립니다. 위반이 불법이거나 다른 사람에게 위험을 주는 경우는 예외입니다.
+    </p>
+
+    <h2 id="k10"><span class="num">10.</span>제3자 서비스와 상표</h2>
+    <p>
+      확장프로그램은 <strong>Google 크롬 웹 스토어</strong>를 통해 배포되며, 스토어 운영에는 Google의
+      약관이 적용됩니다. Pro 결제와 라이선스 키는 <strong>Dodo Payments</strong>가 제공합니다.
+      관련된 제3자 서비스는 이 둘뿐입니다.
+    </p>
+    <p>
+      Listing Doctor for Etsy™는 독립 도구입니다. Etsy, Inc.와 제휴·보증·후원 관계가 없습니다.
+      이름은 이 확장프로그램이 이츠이 리스팅과 함께 동작함을 나타내기 위해서만 썼습니다. “Etsy”는
+      Etsy, Inc.의 상표입니다. 이 제품은 Google 제품이 아니며 Chrome은 Google LLC의 상표입니다.
+      수수료는 이츠이가 공개한 자료를 기준으로 하며 확인 날짜를 앱에 표시하고, 이츠이가 언제든
+      바꿀 수 있습니다.
+    </p>
+
+    <h2 id="k11"><span class="num">11.</span>지식재산</h2>
+    <p>
+      확장프로그램과 그 코드·디자인·문구는 저희 또는 저희 라이선스 제공자의 재산입니다. 이 약관은
+      사용 권한을 드리는 것이지 소유권을 넘기는 것이 아닙니다. 이용자의 리스팅 내용과 계산기에
+      입력한 값에 대한 권리는 이용자에게 있습니다.
+    </p>
+
+    <h2 id="k12"><span class="num">12.</span>제공 중단·변경·업데이트</h2>
+    <ul>
+      <li>문제를 고치거나 기능을 바꾸거나 추가·제거하는 업데이트를 낼 수 있습니다. 업데이트는 크롬
+        웹 스토어를 통해 설치됩니다.</li>
+      <li>이츠이는 페이지와 수수료를 수시로 바꿉니다. 값을 읽을 수 없으면 추측하지 않고 “읽지
+        못함”으로 표시합니다. 수수료 표에는 마지막 확인 날짜가 표시됩니다.</li>
+      <li>계속 동작하도록 노력하지만, 중단 없이 오류 없이 동작한다고 보장하지는 않습니다. 브라우저가
+        더 이상 허용하지 않는 버전의 지원을 끝낼 수 있습니다.</li>
+      <li>제품을 완전히 종료하는 경우, 평생 라이선스는 마지막으로 배포된 버전으로 계속 쓸 수 있고,
+        월간 구독자는 더 청구하지 않습니다.</li>
+    </ul>
+
+    <h2 id="k13"><span class="num">13.</span>보증과 책임</h2>
+    <p>
+      저희는 확장프로그램이 제품 페이지에 적은 내용을 실질적으로 수행함을 보증합니다. 그 외의
+      부분은 <strong>있는 그대로</strong> 제공됩니다. 진단 점수와 수수료 계산은 셀러를 위한 판단
+      보조 수단이며 재무·세무·법률 자문이 아닙니다. 가격 결정과 이츠이에 게시하는 내용에 대한
+      책임은 이용자에게 있습니다.
+    </p>
+    <p>
+      법이 허용하는 범위에서, 저희는 이익 상실·매출 손실·데이터 손실·간접 손해에 대해 책임지지
+      않으며, 확장프로그램과 관련된 청구에 대한 총 책임은 청구 직전 12개월 동안 결제한 금액(무료판은
+      0원)을 한도로 합니다. 사기, 고의·과실로 인한 사망·신체 상해 등 법으로 제한할 수 없는 책임은
+      제한되지 않습니다.
+    </p>
+
+    <h2 id="k14"><span class="num">14.</span>법정 권리</h2>
+    <p>
+      이 약관은 거주 국가의 소비자법이 주는 권리를 빼앗지 않습니다. 유럽연합·영국 소비자는 원칙적으로
+      14일 안에 계약을 철회할 수 있습니다. 라이선스는 즉시 제공되므로, 결제 시 즉시 제공에
+      동의하고 라이선스 키가 전달되면 철회권이 소멸함을 확인하게 됩니다. 다만 저희의
+      <a href="refund.html">14일 환불 정책</a>이 그와 별도로 적용되므로, 어느 쪽이든 14일 안에
+      환불을 요청할 수 있습니다.
+    </p>
+    <p>
+      한국 소비자는 전자상거래 등에서의 소비자보호에 관한 법률이 정한 권리(청약철회 기간 포함)를
+      그대로 가집니다.
+    </p>
+
+    <h2 id="k15"><span class="num">15.</span>준거법</h2>
+    <p>
+      이 약관은 대한민국 법률에 따르며, 대한민국 법원이 관할합니다. 소비자인 경우 거주 국가의 강행
+      규정이 주는 보호와 그 국가에서 소송을 제기할 권리는 그대로 유지됩니다. 소송 전에 먼저 메일을
+      주세요. 대부분의 문제는 메일로 해결됩니다.
+    </p>
+
+    <h2 id="k16"><span class="num">16.</span>약관 변경</h2>
+    <p>
+      제품이나 법이 바뀌면 이 약관을 갱신할 수 있습니다. 새 버전은 이 주소에 게시하고 “최종 갱신”을
+      바꿉니다. 변경은 게시일부터 적용되며, 이미 결제한 라이선스의 권리를 미리 알리지 않고 줄이지
+      않습니다.
+    </p>
+
+    <h2 id="k17"><span class="num">17.</span>연락처</h2>
+    <p>
+      Sunguk Ji, 상호 CapoStudioGoods · 대한민국<br>
+      이메일: <a href="mailto:capostudio.biz@gmail.com">capostudio.biz@gmail.com</a>
+    </p>
+
+    <a class="top" href="#top">↑ 맨 위로</a>
+  </article>
+
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>
+      <strong>Listing Doctor for Etsy™</strong> ·
+      <span class="en">Terms of Service · Effective 18 December 2026</span>
+      <span class="ko">이용약관 · 2026년 12월 18일 시행</span>
+    </p>
+    <p>
+      <span class="en">Published by Sunguk Ji, trading as CapoStudioGoods (Republic of Korea).</span>
+      <span class="ko">게시자 Sunguk Ji(상호 CapoStudioGoods, 대한민국).</span>
+    </p>
+    <nav aria-label="Footer">
+      <a href="index.html"><span class="en">Product &amp; pricing</span><span class="ko">제품·가격</span></a>
+      <a href="terms.html"><span class="en">Terms of Service</span><span class="ko">이용약관</span></a>
+      <a href="refund.html"><span class="en">Refund &amp; Cancellation Policy</span><span class="ko">환불·취소 정책</span></a>
+      <a href="privacy-policy.html"><span class="en">Privacy Policy</span><span class="ko">개인정보처리방침</span></a>
+      <a href="mailto:capostudio.biz@gmail.com"><span class="en">Contact</span><span class="ko">문의</span></a>
+    </nav>
+    <p>
+      <span class="en">Not affiliated with, endorsed by or sponsored by Etsy, Inc.</span>
+      <span class="ko">Etsy, Inc.와 제휴·보증·후원 관계가 없습니다.</span>
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('.switch button');
+  var titles = {
+    en: 'Terms of Service — Listing Doctor for Etsy™',
+    ko: '이용약관 — Listing Doctor for Etsy™'
+  };
+  function show(lang) {
+    if (lang !== 'ko') lang = 'en';
+    root.setAttribute('data-lang', lang);
+    root.lang = lang;
+    document.title = titles[lang];
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    try { history.replaceState(null, '', lang === 'ko' ? '#ko' : '#en'); } catch (e) {}
+  }
+  Array.prototype.forEach.call(buttons, function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-lang')); });
+  });
+  var hash = (location.hash || '').replace('#', '').toLowerCase();
+  var initial = (hash === 'ko' || hash.indexOf('ko-') === 0 || /-ko$/.test(hash)) ? 'ko'
+    : (hash === 'en' || hash.indexOf('en-') === 0 || /-en$/.test(hash)) ? 'en'
+    : ((navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
+  show(initial);
+  if (hash && hash !== 'en' && hash !== 'ko') {
+    var target = document.getElementById(hash);
+    if (target) target.scrollIntoView();
+  }
+})();
+</script>
+</body>
+</html>
