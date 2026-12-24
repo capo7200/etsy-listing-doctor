@@ -131,8 +131,8 @@
     <h1>Privacy Policy</h1>
     <p class="meta">
       <span>Listing Doctor for Etsy™ · Chrome extension</span>
-      <span>Versions 0.1.0 (free) and 0.2.0 (Pro)</span>
-      <span>Effective and last updated 18 December 2026</span>
+      <span>Version 0.2.0 (free and Pro)</span>
+      <span>Effective and last updated 24 December 2026</span>
     </p>
   </div>
 
@@ -141,9 +141,9 @@
       <strong>Short version:</strong> Listing Doctor for Etsy™ reads the Etsy listing page you are
       looking at, on your own device, and shows you an audit and a fee calculation. That page content
       is never uploaded, stored on a server or shared. There is no account and no analytics. In the
-      <strong>free edition (0.1.0)</strong> the extension makes no network request at all. In the
-      <strong>Pro edition (0.2.0)</strong> the only data that leaves your device is your licence key,
-      sent over HTTPS to Dodo Payments to check that it is valid.
+      <strong>free edition</strong> (version 0.2.0) the extension makes no network request at all. In
+      the <strong>Pro edition</strong> the only data that leaves your device is your licence key
+      and a device instance ID, sent over HTTPS to Dodo Payments to check that it is valid.
     </p>
   </div>
 
@@ -210,6 +210,11 @@
       <li>the shop name and category shown on the page.</li>
     </ul>
     <p>
+      For the AI creation disclosure check in version 0.2.0, the description text read from the
+      page includes up to 20,000 characters. It is used only in your browser to look for AI-use
+      disclosure wording and to show the check result. It is not stored and not sent anywhere.
+    </p>
+    <p>
       These values are used for one purpose: to calculate and display your audit result in the
       extension popup. They are not uploaded, not transmitted to us or to anyone else, and not saved to
       storage. They disappear when the popup closes or the result is replaced.
@@ -217,17 +222,27 @@
 
     <h3>3.2 What is stored in your browser</h3>
     <p>
-      The extension stores the following in <code>chrome.storage.local</code> on your own device, under
-      the key <code>etd.settings</code>:
+      The extension stores the following in <code>chrome.storage.local</code> on your own device. Your
+      settings and, from version 0.2.0, two small local counters live inside
+      <code>etd.settings</code>; the Pro edition also uses <code>etd.license_instance</code>:
     </p>
     <ul>
       <li><strong>Your settings</strong> — interface language (Korean/English), display currency
         (KRW/USD), your reference exchange rate (KRW per USD), and your calculator inputs (sale price,
         shipping, cost, bank-account country, Offsite Ads option, and whether currency conversion and
         the listing fee are included);</li>
-      <li><strong>In the Pro edition only</strong> — the licence key you enter, the device instance ID
-        Dodo Payments issued for this browser, and the result of the last licence check (active or not,
-        and which plan). These are kept under the key <code>etd.license_instance</code>.</li>
+      <li><strong>Local audit counter and review prompt (from version 0.2.0, free and Pro)</strong> —
+        inside <code>etd.settings</code>, <code>successfulAudits</code> (how many live audits you have
+        completed) and <code>reviewPromptShown</code> (whether the review card has been shown). The
+        review card appears once, after your third successful audit, and only offers a link to the
+        Chrome Web Store review page, which opens only if you click it. These two values are kept on
+        your device solely to show that card once. They contain no page content, are never sent
+        anywhere and cause no network request;</li>
+      <li><strong>In the Pro edition only</strong> — the licence key you enter and the result of the
+        last licence check (active or not, the plan, the Dodo product ID and the check time), stored
+        inside <code>etd.settings</code>; and a separate record under
+        <code>etd.license_instance</code> holding the key, the licence-key instance ID issued by Dodo
+        Payments, the instance name “Chrome extension” and the time it was saved.</li>
     </ul>
     <p>
       This storage is local to your browser profile and is not synchronised across devices
@@ -237,41 +252,45 @@
 
     <h3>3.3 Network requests — free edition: none</h3>
     <p>
-      Version 0.1.0, the free edition on the Chrome Web Store, makes <strong>no network requests</strong>.
-      There is no analytics, no telemetry, no crash reporting, no advertising, no remote code and no
-      payment or licence check. That build contains the address of no server.
+      If you use the free features of version 0.2.0 without entering a licence key, the extension makes
+      <strong>no network request</strong>. The free audit and the fee calculator contain no analytics,
+      no telemetry, no crash reporting, no advertising, no remote code and no payment or licence check.
+      The extension contacts a server only for the licence check described in 3.4, and only when you
+      enter, keep or remove a Pro licence key.
     </p>
 
     <h3>3.4 Network requests — Pro edition: the licence check only</h3>
     <p>
       From version 0.2.0, the Pro edition makes exactly one kind of network request: when you enter a
-      licence key, or open the extension with a key already stored, the key is sent over HTTPS to
-      <strong>Dodo Payments</strong>, our payment provider, to ask whether it is valid. The first time a
-      key is entered it goes to <code>live.dodopayments.com/licenses/activate</code>; every later check
-      goes to <code>live.dodopayments.com/licenses/validate</code>. The request contains only:
+      licence key, open the extension with a key already stored, or remove a key, the licence data is
+      sent over HTTPS to <strong>Dodo Payments</strong>, our payment provider, to activate, validate
+      or deactivate the licence. The requests go to Dodo Payments' public licence endpoints,
+      <code>https://live.dodopayments.com/licenses/activate</code> and
+      <code>https://live.dodopayments.com/licenses/validate</code> (plus
+      <code>/licenses/deactivate</code> when you remove the key), and contain only:
     </p>
     <ul>
       <li>the licence key you entered;</li>
-      <li>the Dodo Payments product it belongs to;</li>
-      <li>the device instance ID Dodo Payments issues for this browser on activation
-        (<code>license_key_instance_id</code>), so that a key is activated once and only checked
-        afterwards.</li>
+      <li>the licence instance ID for this browser profile that Dodo Payments issued when the key
+        was activated (<code>license_key_instance_id</code>);</li>
+      <li>the instance name, which is the fixed label <code>Chrome extension</code> (not your name).</li>
     </ul>
     <p>
-      The answer tells the extension whether the key is active and which plan it is. That answer is
-      stored locally, as described above. The request does <strong>not</strong> contain any page
-      content, listing data, audit result, browsing history, your name, your email address or your
-      payment details. Nothing about what you audit ever leaves your device, with or without a licence.
+      The extension calls these endpoints directly with <code>fetch</code>. Dodo Payments' public
+      licence API allows cross-origin requests from an extension origin (CORS), so the extension does
+      not need or request <code>host_permissions</code>; <code>manifest.json</code> declares only
+      <code>activeTab</code>, <code>scripting</code> and <code>storage</code>.
+    </p>
+    <p>
+      The answer tells the extension whether the key is valid and returns the instance ID. That
+      answer is stored locally, as described above. The request does <strong>not</strong> contain any
+      page content, listing data, audit result, browsing history, your name, your email address or
+      your payment details. Nothing about what you audit ever leaves your device, with or without a
+      licence.
     </p>
     <div class="callout">
       <p>
-        If you never buy or enter a licence key, the extension never contacts any server — the free
-        edition's behaviour is unchanged even after you install 0.2.0.
-      </p>
-      <p>
-        These licence addresses are Dodo Payments' public API and allow a call from the extension, so
-        the extension does <strong>not</strong> ask for access to any website: there is no
-        <code>host_permissions</code> entry in the manifest, neither in 0.1.0 nor in 0.2.0.
+        If you never buy or enter a licence key, the extension never contacts any server.
       </p>
     </div>
 
@@ -297,15 +316,21 @@
         <dt><code>scripting</code></dt>
         <dd>Inject the bundled, read-only collector script into that tab.</dd>
         <dt><code>storage</code></dt>
-        <dd>Keep your settings, and in the Pro edition your licence key and its check result, in your
-          own browser.</dd>
-        <dt>Site access (<code>host_permissions</code>)</dt>
-        <dd>None. Neither version asks for access to any website. The licence check in 3.4 works
-          because Dodo Payments' licence addresses are public and accept the call; if that ever
-          changed, the extension would have to declare access first and this policy would be updated
-          before such a version shipped.</dd>
+        <dd>Keep your settings, and in the Pro edition your licence key, its check result and the
+          licence instance ID, in your own browser.</dd>
       </dl>
     </div>
+    <p>
+      No host permission is requested: <code>manifest.json</code> declares only
+      <code>activeTab</code>, <code>scripting</code> and <code>storage</code>. In the Pro edition
+      (0.2.0) the licence calls described in 3.4 go directly to
+      <code>https://live.dodopayments.com/licenses/activate</code> and
+      <code>https://live.dodopayments.com/licenses/validate</code> (and
+      <code>/licenses/deactivate</code> when you remove a key) using <code>fetch</code>; Dodo
+      Payments allows cross-origin requests from the extension (CORS), so no
+      <code>host_permissions</code> entry is needed. No other site is contacted. Without a licence
+      key, version 0.2.0 makes no network request and requests no site access at all.
+    </p>
 
     <h2 id="p5"><span class="num">5.</span>Payments and orders</h2>
     <p>
@@ -354,8 +379,9 @@
     <h2 id="p8"><span class="num">8.</span>Retention and deletion</h2>
     <ul>
       <li><strong>Page content read for an audit:</strong> not retained anywhere.</li>
-      <li><strong>Settings, licence key and its check result:</strong> kept in your browser's local
-        storage until you change them, clear the extension's data, or uninstall the extension.</li>
+      <li><strong>Settings, local audit counter and review-prompt flag, licence key and its check
+        result:</strong> kept in your browser's local storage until you change them, clear the
+        extension's data, or uninstall the extension.</li>
       <li><strong>Order records:</strong> kept by Dodo Payments as merchant of record under its own
         policy, and by us for as long as Korean tax and accounting law requires (five years for
         transaction records).</li>
@@ -371,7 +397,8 @@
     <p>
       The small amount of data the extension keeps stays in Chrome's local extension storage on your
       device, protected by your browser profile and your device's security. The licence check travels
-      over HTTPS and carries only the key. Because we hold no user database and the extension sends no
+      over HTTPS and carries only the licence key, the instance ID and the fixed instance name.
+      Because we hold no user database and the extension sends no
       page content anywhere, there is no server of ours holding your audit data to breach.
     </p>
 
@@ -415,8 +442,9 @@
     </p>
     <p>
       This version already includes the change that was announced in the previous policy: with the Pro
-      edition (0.2.0) a licence key is sent over HTTPS to Dodo Payments to check it, as described in
-      3.4. The version on the Chrome Web Store today (0.1.0) makes no network request at all.
+      edition (0.2.0) a licence key and its instance ID are sent over HTTPS to Dodo Payments to check
+      it, as described in 3.4. The version on the Chrome Web Store today (0.2.0) makes no network
+      request at all unless you enter a licence key.
     </p>
 
     <h2 id="p14"><span class="num">14.</span>Contact</h2>
@@ -445,8 +473,8 @@
     <h1>개인정보처리방침</h1>
     <p class="meta">
       <span>Listing Doctor for Etsy™ · 크롬 확장프로그램</span>
-      <span>0.1.0(무료) 및 0.2.0(Pro) 버전</span>
-      <span>2026년 12월 18일 시행·최종 갱신</span>
+      <span>0.2.0(무료판·Pro판) 버전</span>
+      <span>2026년 12월 24일 시행·최종 갱신</span>
     </p>
   </div>
 
@@ -455,9 +483,9 @@
       <strong>요약:</strong> Listing Doctor for Etsy™는 지금 보고 있는 이츠이 리스팅 페이지를 사용자
       기기 안에서 읽어 진단 결과와 수수료 계산을 보여 줍니다. 그 페이지 내용은 업로드되지 않고
       서버에 저장되지 않으며 누구에게도 전달되지 않습니다. 계정도 분석 도구도 없습니다.
-      <strong>무료판(0.1.0)</strong>은 네트워크 요청을 전혀 하지 않습니다. <strong>Pro판(0.2.0)</strong>에서
-      기기 밖으로 나가는 정보는 사용자가 입력한 라이선스 키 하나이며, 유효한지 확인하기 위해
-      HTTPS로 Dodo Payments에 전송됩니다.
+      <strong>무료판</strong>(0.2.0 버전)은 네트워크 요청을 전혀 하지 않습니다. <strong>Pro판</strong>에서
+      기기 밖으로 나가는 정보는 사용자가 입력한 라이선스 키와 기기 인스턴스 ID이며, 유효한지 확인하기
+      위해 HTTPS로 Dodo Payments에 전송됩니다.
     </p>
   </div>
 
@@ -520,6 +548,11 @@
       <li>페이지에 표시된 샵 이름과 카테고리</li>
     </ul>
     <p>
+      AI 제작 고지 점검(0.2.0 버전)을 위해 페이지에서 읽는 설명문은 최대 20,000자까지 포함합니다. 이
+      텍스트는 브라우저 안에서 AI 활용 고지 문구를 찾아 결과를 보여 주는 용도로만 쓰이며, 저장되지
+      않고 어디로도 전송되지 않습니다.
+    </p>
+    <p>
       이 값은 확장프로그램 팝업 안에서 진단 결과를 계산·표시하는 한 가지 목적으로만 사용합니다.
       업로드하지 않고, 저희나 제3자에게 전송하지 않으며, 저장소에도 저장하지 않습니다. 팝업을
       닫거나 결과가 바뀌면 사라집니다.
@@ -527,16 +560,25 @@
 
     <h3>3.2 브라우저에 저장되는 정보</h3>
     <p>
-      확장프로그램은 다음을 사용자 기기의 <code>chrome.storage.local</code>에
-      <code>etd.settings</code> 키로 저장합니다.
+      확장프로그램은 다음을 사용자 기기의 <code>chrome.storage.local</code>에 저장합니다. 설정과
+      0.2.0 버전부터의 로컬 카운터 두 개는 <code>etd.settings</code> 안에 들어가고, Pro판은
+      <code>etd.license_instance</code>도 함께 사용합니다.
     </p>
     <ul>
       <li><strong>설정</strong> — 인터페이스 언어(한국어/영어), 표시 통화(원/달러), 참고
         환율(원/$), 계산기 입력값(판매가, 배송비, 원가, 결제 계좌 국가, Offsite Ads 선택,
         환전·리스팅 수수료 포함 여부)</li>
-      <li><strong>Pro판에 한해</strong> — 사용자가 입력한 라이선스 키, Dodo Payments가 이 브라우저에
-        발급한 기기 인스턴스 ID, 마지막 라이선스 확인 결과(유효 여부와 요금제). 이 값들은
-        <code>etd.license_instance</code> 키로 저장합니다.</li>
+      <li><strong>로컬 진단 횟수와 리뷰 안내 표시 여부 (0.2.0 버전부터, 무료판·Pro판 공통)</strong> —
+        <code>etd.settings</code> 안의 <code>successfulAudits</code>(실제 리스팅에서 성공한 진단 횟수)와
+        <code>reviewPromptShown</code>(리뷰 안내 카드를 이미 보여 주었는지 여부). 리뷰 안내 카드는 세 번째
+        성공 진단 뒤에 한 번만 표시되며, Chrome 웹 스토어 리뷰 페이지로 가는 링크를 제공할 뿐 사용자가
+        누르기 전에는 아무 곳도 열지 않습니다. 이 두 값은 그 카드를 한 번 보여 주기 위해서만 기기에
+        보관되고 외부로 전송되지 않습니다. 페이지 내용이 담기지 않으며, 이 값 때문에 네트워크 요청이
+        생기지도 않습니다.</li>
+      <li><strong>Pro판에 한해</strong> — 사용자가 입력한 라이선스 키와 마지막 라이선스 확인 결과
+        (유효 여부, 요금제, Dodo 상품 ID, 확인 시각)를 <code>etd.settings</code> 안에 저장하고,
+        별도 키 <code>etd.license_instance</code>에 라이선스 키, Dodo Payments가 발급한 라이선스
+        인스턴스 ID, 인스턴스 이름 “Chrome extension”, 저장 시각을 저장합니다.</li>
     </ul>
     <p>
       이 저장소는 사용자 브라우저 프로필 안에만 있으며 기기 간에 동기화되지 않습니다
@@ -546,27 +588,36 @@
 
     <h3>3.3 네트워크 요청 — 무료판은 없음</h3>
     <p>
-      크롬 웹 스토어에 게시된 무료판 0.1.0은 <strong>네트워크 요청을 전혀 하지 않습니다.</strong>
-      분석 도구, 원격 측정, 오류 보고, 광고, 원격 코드, 결제·라이선스 확인이 모두 없으며, 데이터를
-      보낼 서버 주소 자체가 들어 있지 않습니다.
+      0.2.0 버전의 무료 기능은 라이선스 키를 입력하지 않고 쓰는 동안
+      <strong>네트워크 요청을 전혀 하지 않습니다.</strong> 무료 진단과 실수령 계산기에는 분석 도구,
+      원격 측정, 오류 보고, 광고, 원격 코드, 결제·라이선스 확인이 모두 없습니다. 서버와 통신하는
+      곳은 3.4의 라이선스 확인뿐이며, 사용자가 Pro 라이선스 키를 입력·보관·삭제할 때만 일어납니다.
     </p>
 
     <h3>3.4 네트워크 요청 — Pro판은 라이선스 확인 한 가지</h3>
     <p>
-      0.2.0 버전부터 Pro판은 한 종류의 네트워크 요청만 합니다. 라이선스 키를 입력할 때, 또는 이미
-      저장된 키가 있는 상태로 확장프로그램을 열 때, 그 키가 유효한지 묻기 위해
-      <strong>Dodo Payments</strong>로 HTTPS 전송합니다. 키를 처음 넣을 때는
-      <code>live.dodopayments.com/licenses/activate</code>, 그 뒤 확인은
-      <code>live.dodopayments.com/licenses/validate</code>로 갑니다. 담기는 내용은 다음 세 가지뿐입니다.
+      0.2.0 버전부터 Pro판은 한 종류의 네트워크 요청만 합니다. 라이선스 키를 입력할 때, 이미
+      저장된 키가 있는 상태로 확장프로그램을 열 때, 또는 키를 삭제할 때, 라이선스를 활성화·검증·
+      비활성화하기 위해 <strong>Dodo Payments</strong>로 라이선스 정보를 HTTPS 전송합니다. 요청은
+      Dodo Payments의 공개 라이선스 엔드포인트인
+      <code>https://live.dodopayments.com/licenses/activate</code>와
+      <code>https://live.dodopayments.com/licenses/validate</code>(키 삭제 시
+      <code>/licenses/deactivate</code>)로 가며, 담기는 내용은 다음뿐입니다.
     </p>
     <ul>
       <li>사용자가 입력한 라이선스 키</li>
-      <li>그 키가 속한 Dodo Payments 상품</li>
-      <li>활성화할 때 Dodo Payments가 이 브라우저에 발급하는 기기 인스턴스 ID
-        (<code>license_key_instance_id</code>) — 키를 매번 다시 활성화하지 않고 확인만 하기 위한 값</li>
+      <li>라이선스 인스턴스 ID(<code>license_key_instance_id</code>) — 활성화 때 Dodo Payments가
+        발급하며, 이후 검증·비활성화 요청에 함께 전송합니다</li>
+      <li>인스턴스 이름 — 고정 문자열 <code>Chrome extension</code>(사용자 이름이 아닙니다)</li>
     </ul>
     <p>
-      응답은 키가 유효한지와 요금제를 알려 주며, 그 결과만 위 3.2와 같이 로컬에 저장합니다. 이
+      확장프로그램은 이 엔드포인트를 <code>fetch</code>로 직접 호출합니다. Dodo Payments의 공개
+      라이선스 API가 확장프로그램 출처의 교차 출처 요청(CORS)을 허용하므로 확장프로그램은
+      <code>host_permissions</code>를 요청하지 않으며, <code>manifest.json</code>에는
+      <code>activeTab</code>, <code>scripting</code>, <code>storage</code>만 선언되어 있습니다.
+    </p>
+    <p>
+      응답은 키가 유효한지와 인스턴스 ID를 알려 주며, 그 결과만 위 3.2와 같이 로컬에 저장합니다. 이
       요청에는 페이지 내용, 리스팅 데이터, 진단 결과, 방문 기록, 이름, 이메일 주소, 결제 정보가
       <strong>들어가지 않습니다</strong>. 라이선스가 있든 없든, 사용자가 무엇을 진단하는지는 기기
       밖으로 나가지 않습니다.
@@ -574,12 +625,6 @@
     <div class="callout">
       <p>
         라이선스 키를 사거나 입력하지 않으면 확장프로그램은 어떤 서버와도 통신하지 않습니다.
-        0.2.0을 설치해도 무료 사용 방식은 그대로입니다.
-      </p>
-      <p>
-        이 라이선스 주소는 Dodo Payments의 공개 API이며 확장프로그램에서의 호출을 허용합니다.
-        그래서 확장프로그램은 어떤 웹사이트 접근도 요청하지 않습니다. 0.1.0과 0.2.0 모두
-        <code>manifest.json</code>에 <code>host_permissions</code>가 없습니다.
       </p>
     </div>
 
@@ -604,14 +649,20 @@
         <dt><code>scripting</code></dt>
         <dd>패키지에 포함된 읽기 전용 수집 스크립트를 그 탭에 넣습니다.</dd>
         <dt><code>storage</code></dt>
-        <dd>설정과, Pro판에서는 라이선스 키·확인 결과를 사용자 브라우저에 저장합니다.</dd>
-        <dt>사이트 접근 권한(<code>host_permissions</code>)</dt>
-        <dd>없음. 두 버전 모두 어떤 웹사이트 접근도 요청하지 않습니다. 3.4의 라이선스 확인은
-          Dodo Payments의 라이선스 주소가 공개되어 있고 호출을 허용하기 때문에 동작합니다. 그
-          상황이 바뀌면 확장프로그램이 먼저 접근 권한을 선언해야 하며, 그 버전을 내보내기 전에 이
-          방침을 먼저 고칩니다.</dd>
+        <dd>설정과, Pro판에서는 라이선스 키·확인 결과·라이선스 인스턴스 ID를 사용자 브라우저에
+          저장합니다.</dd>
       </dl>
     </div>
+    <p>
+      호스트 권한은 요청하지 않습니다. <code>manifest.json</code>에는 <code>activeTab</code>,
+      <code>scripting</code>, <code>storage</code>만 선언되어 있습니다. Pro판(0.2.0)의 3.4
+      라이선스 요청은 <code>https://live.dodopayments.com/licenses/activate</code>와
+      <code>https://live.dodopayments.com/licenses/validate</code>(키 삭제 시
+      <code>/licenses/deactivate</code>)로 <code>fetch</code>를 사용해 직접 나가며, Dodo Payments가
+      확장프로그램 출처의 교차 출처 요청(CORS)을 허용하므로 <code>host_permissions</code> 항목이
+      필요하지 않습니다. 다른 사이트와는 통신하지 않습니다. 라이선스 키 없이 쓰는 0.2.0은
+      네트워크 요청도, 사이트 접근 권한도 없습니다.
+    </p>
 
     <h2 id="q5"><span class="num">5.</span>결제와 주문</h2>
     <p>
@@ -654,8 +705,9 @@
     <h2 id="q8"><span class="num">8.</span>보관 및 삭제</h2>
     <ul>
       <li><strong>진단을 위해 읽은 페이지 내용:</strong> 어디에도 보관하지 않습니다.</li>
-      <li><strong>설정, 라이선스 키와 확인 결과:</strong> 사용자가 변경하거나 확장프로그램 데이터를
-        지우거나 확장프로그램을 제거할 때까지 브라우저 로컬 저장소에 남습니다.</li>
+      <li><strong>설정, 로컬 진단 횟수·리뷰 안내 표시 여부, 라이선스 키와 확인 결과:</strong> 사용자가
+        변경하거나 확장프로그램 데이터를 지우거나 확장프로그램을 제거할 때까지 브라우저 로컬 저장소에
+        남습니다.</li>
       <li><strong>주문 기록:</strong> Dodo Payments가 기록 판매자로서 자체 방침에 따라 보관하고,
         저희는 한국 세법·회계 관련 법령이 요구하는 기간(거래 기록 5년) 동안 보관합니다.</li>
       <li><strong>문의 메일:</strong> 대화가 끝난 뒤 12개월 안에 삭제합니다. 보관 의무가 있는 주문
@@ -670,8 +722,9 @@
     <h2 id="q9"><span class="num">9.</span>안전성</h2>
     <p>
       확장프로그램이 보관하는 적은 양의 데이터는 사용자 기기의 Chrome 확장프로그램 로컬 저장소에
-      있으며, 브라우저 프로필과 기기 보안으로 보호됩니다. 라이선스 확인은 HTTPS로 오가고 키만
-      담습니다. 저희가 사용자 데이터베이스를 보유하지 않고 진단 내용이 어디로도 전송되지 않으므로,
+      있으며, 브라우저 프로필과 기기 보안으로 보호됩니다. 라이선스 확인은 HTTPS로 오가고 라이선스
+      키, 인스턴스 ID, 고정 인스턴스 이름만 담습니다. 저희가 사용자 데이터베이스를 보유하지 않고
+      진단 내용이 어디로도 전송되지 않으므로,
       유출될 저희 서버에 진단 데이터가 없습니다.
     </p>
 
@@ -714,8 +767,9 @@
     </p>
     <p>
       이전 방침에서 예고했던 변경이 이번 버전에 이미 반영되었습니다. Pro판(0.2.0)에서는 라이선스
-      키를 유효한지 확인하기 위해 HTTPS로 Dodo Payments에 전송하며, 내용은 3.4와 같습니다. 현재
-      크롬 웹 스토어에 올라가 있는 0.1.0은 네트워크 요청을 하지 않습니다.
+      키와 인스턴스 ID를 유효한지 확인하기 위해 HTTPS로 Dodo Payments에 전송하며, 내용은 3.4와
+      같습니다. 현재 크롬 웹 스토어에 올라가 있는 0.2.0은 라이선스 키를 입력하지 않는 한
+      네트워크 요청을 하지 않습니다.
     </p>
 
     <h2 id="q14"><span class="num">14.</span>연락처</h2>
@@ -743,8 +797,8 @@
   <div class="wrap">
     <p>
       <strong>Listing Doctor for Etsy™</strong> ·
-      <span class="en">Privacy Policy · Versions 0.1.0 and 0.2.0 · Last updated 18 December 2026</span>
-      <span class="ko">개인정보처리방침 · 0.1.0 및 0.2.0 · 2026년 12월 18일 최종 갱신</span>
+      <span class="en">Privacy Policy · Version 0.2.0 · Last updated 24 December 2026</span>
+      <span class="ko">개인정보처리방침 · 0.2.0 · 2026년 12월 24일 최종 갱신</span>
     </p>
     <p>
       <span class="en">Published by Sunguk Ji, trading as CapoStudioGoods (Republic of Korea). Pro payments are handled by Dodo Payments as merchant of record.</span>
