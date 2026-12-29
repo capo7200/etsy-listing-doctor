@@ -6,6 +6,7 @@
 <title>Listing Doctor for Etsy™ — listing audit and fee calculator for Etsy sellers</title>
 <meta name="description" content="Listing Doctor for Etsy™ is a Chrome extension that scores the Etsy listing you are looking at and calculates what you keep after Etsy fees. Free edition; Pro $9.99/month or $59/year. Digital product, instant access.">
 <meta name="robots" content="index,follow">
+<meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://capo7200.github.io/etsy-listing-doctor/index.html">
 <link rel="icon" href="icon48.png" type="image/png">
 <style>
@@ -22,6 +23,7 @@
     }
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0; background:var(--bg); color:var(--ink);
@@ -135,6 +137,24 @@
 </header>
 
 <main class="wrap">
+
+<!-- After-payment onboarding. Visible only with ?purchase=success -->
+<section id="proOnboarding" class="callout" hidden>
+  <p class="fineprint" style="margin:0 0 4px;color:var(--accent-ink);font-weight:600"><span class="en">Payment received</span><span class="ko">결제가 완료되었습니다</span></p>
+  <h2 class="sec" style="margin:0 0 8px"><span class="en">3 steps to turn on Pro</span><span class="ko">Pro를 켜는 3단계</span></h2>
+  <ol class="steps en" lang="en">
+    <li><strong>Copy your licence key.</strong> Dodo Payments emails it with your receipt, usually within a minute. Check your spam folder if you do not see it.</li>
+    <li><strong>Open the extension.</strong> Pin <em>Listing Doctor for Etsy</em> in Chrome, open any Etsy listing, then click the icon. <a href="https://chromewebstore.google.com/detail/listing-doctor-for-etsy/lclhmpleffmpdbjfpldhdjpaoappicac" rel="noopener">Install the free edition</a></li>
+    <li><strong>Activate Pro.</strong> Open the <em>Pro license</em> tab, paste the key, and press <em>Activate</em>. You will see "Pro active".</li>
+  </ol>
+  <ol class="steps ko" lang="ko">
+    <li><strong>라이선스 키 복사.</strong> Dodo Payments가 영수증과 함께 보통 1분 안에 이메일로 보냅니다. 보이지 않으면 스팸함을 확인하세요.</li>
+    <li><strong>확장프로그램 열기.</strong> Chrome에서 Listing Doctor for Etsy를 고정한 뒤 이츠이 리스팅을 열고 아이콘을 누릅니다. <a href="https://chromewebstore.google.com/detail/listing-doctor-for-etsy/lclhmpleffmpdbjfpldhdjpaoappicac" rel="noopener">무료판 설치</a></li>
+    <li><strong>Pro 활성화.</strong> Pro 라이선스 탭에서 키를 붙여넣고 활성화를 누르면 "Pro 활성화됨"이 표시됩니다.</li>
+  </ol>
+  <p style="margin:8px 0 0"><button type="button" class="btn sm" id="obCopyKey" hidden><span class="en">Copy licence key</span><span class="ko">라이선스 키 복사</span></button> <span id="obCopyMsg" class="fineprint"></span></p>
+  <p class="fineprint" style="margin:8px 0 0"><span class="en">No email within 10 minutes? Write to capostudio.biz@gmail.com and we will send it again. 14-day refund, any reason. One key works on up to 3 browser profiles; removing the key frees the slot.</span><span class="ko">10분이 지나도 메일이 오지 않으면 capostudio.biz@gmail.com으로 알려 주세요. 14일 환불(이유 불문). 키 하나로 브라우저 프로필 3개까지 사용할 수 있고, 키를 제거하면 자리가 비워집니다.</span></p>
+</section>
 
 <!-- ==================== ENGLISH ==================== -->
 <div class="en" lang="en">
@@ -584,7 +604,7 @@
       <span class="en">Not affiliated with, endorsed by or sponsored by Etsy, Inc. “Etsy” is a trademark of Etsy, Inc.</span>
       <span class="ko">Etsy, Inc.와 제휴·보증·후원 관계가 없습니다. “Etsy”는 Etsy, Inc.의 상표입니다.</span>
     </p>
-    <p><span class="en">Last updated 27 December 2026</span><span class="ko">최종 갱신 2026년 12월 27일</span></p>
+    <p><span class="en">Last updated 29 December 2026</span><span class="ko">최종 갱신 2026년 12월 29일</span></p>
   </div>
 </footer>
 
@@ -605,7 +625,7 @@
     Array.prototype.forEach.call(buttons, function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
     });
-    try { history.replaceState(null, '', lang === 'ko' ? '#ko' : '#en'); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search + (lang === 'ko' ? '#ko' : '#en')); } catch (e) {}
   }
   Array.prototype.forEach.call(buttons, function (b) {
     b.addEventListener('click', function () { show(b.getAttribute('data-lang')); });
@@ -615,6 +635,43 @@
     : (hash === 'en' || hash.indexOf('en-') === 0 || /-en$/.test(hash)) ? 'en'
     : ((navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
   show(initial);
+})();
+</script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('purchase') !== 'success') return;
+  var key = q.get('license_key') || '';
+  // Remove the licence key and other Dodo parameters from the address bar and history.
+  if (key) {
+    try {
+      q.delete('license_key');
+      q.delete('email');
+      q.delete('subscription_id');
+      q.delete('status');
+      var rest = q.toString();
+      history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+    } catch (e) {}
+  }
+  var box = document.getElementById('proOnboarding');
+  if (box) box.hidden = false;
+  var btn = document.getElementById('obCopyKey');
+  var msg = document.getElementById('obCopyMsg');
+  function isKo() { return document.documentElement.getAttribute('data-lang') === 'ko'; }
+  if (key && btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(key).then(function () {
+          msg.textContent = isKo() ? '복사됨.' : 'Copied.';
+        }, function () {
+          msg.textContent = isKo() ? '복사하지 못했습니다. 이메일의 키를 사용하세요.' : 'Copy failed. Use the key from your email.';
+        });
+      } else {
+        msg.textContent = isKo() ? '이 브라우저에서는 복사를 쓸 수 없습니다. 이메일의 키를 사용하세요.' : 'Copy is not available in this browser. Use the key from your email.';
+      }
+    });
+  }
 })();
 </script>
 </body>
